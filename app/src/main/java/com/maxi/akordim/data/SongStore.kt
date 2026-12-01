@@ -124,10 +124,10 @@ class SongStore(private val context: Context) {
      * recogniser heard, so the engine can be measured and tuned on real songs.
      * Returns the text, the number of songs and how many of them still lack the sound data.
      */
-    fun exportCorrections(): Triple<String, Int, Int> {
+    fun exportCorrections(onlyKey: String? = null): Triple<String, Int, Int> {
         var noFeat = 0
         val songs = JSONArray()
-        for (r in recents()) {
+        for (r in recents().filter { onlyKey == null || it.key == onlyKey }) {
             val a = try {
                 val f = File(dir, "${r.key}.json")
                 if (f.exists()) SongAnalysis.fromJson(JSONObject(f.readText())) else null

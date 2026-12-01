@@ -22,7 +22,7 @@ jobs:
           gradle-version: 8.11.1
       - name: Test AI engine port
         run: |
-          gradle testReleaseUnitTest --no-daemon --tests '*BtcTest*' 2>&1 | grep -E "BTC-TEST|FAILED|PASSED|BUILD|^e: " || true
+          gradle testReleaseUnitTest --no-daemon --tests '*BtcTest*' --tests '*SheetAlignTest*' -i 2>&1 | grep -E "BTC-TEST|SHEET-TEST|FAILED|PASSED|AssertionError|expected|BUILD|^e: " || true
       - name: Build
         run: |
           set -o pipefail

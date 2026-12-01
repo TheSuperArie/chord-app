@@ -181,6 +181,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Export of the open song only (same format as the full export). */
+    fun exportSong(done: (String, Int, Int) -> Unit) {
+        val key = song?.key ?: return
+        viewModelScope.launch {
+            val (text, n, missing) = withContext(Dispatchers.IO) { store.exportCorrections(key) }
+            done(text, n, missing)
+        }
+    }
+
+    /** Player shows the chords over the tab4u words instead of the bar chart. */
+    var lyricsView by mutableStateOf(prefs.getBoolean("lyricsView", false))
+        private set
+
+    fun toggleLyricsView() {
+        lyricsView = !lyricsView
+        prefs.edit().putBoolean("lyricsView", lyricsView).apply()
+    }
+
     /** Bulk pass over the library: (songs done, total, current title), null when idle. */
     var bulk by mutableStateOf<Triple<Int, Int, String>?>(null)
         private set

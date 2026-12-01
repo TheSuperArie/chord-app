@@ -78,7 +78,7 @@ fun PlayerTab(vm: AppViewModel, a: SongAnalysis) {
         items.indexOfFirst { it is ChartItem.Bars && it.bars.any { bar -> vm.beatIndex in bar } }
     }
     LaunchedEffect(curRow) {
-        if (curRow >= 0 && vm.isPlaying) listState.animateScrollToItem((curRow - 1).coerceAtLeast(0))
+        if (curRow >= 0 && vm.isPlaying && !vm.lyricsView) listState.animateScrollToItem((curRow - 1).coerceAtLeast(0))
     }
 
     // The F21 Pro screen is ~430dp tall: squeeze everything except the chord chart
@@ -130,7 +130,8 @@ fun PlayerTab(vm: AppViewModel, a: SongAnalysis) {
                 Spacer(Modifier.height(if (compact) 3.dp else 6.dp))
                 BeatDots(a, vm.beatIndex)
                 if (compact) {
-                    Row {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        WordsChip(vm)
                         SimpleChip(vm)
                         MiniToggle(Icons.Filled.Timer, "קליק", vm.clickOn) { vm.clickOn = !vm.clickOn }
                     }
@@ -140,8 +141,9 @@ fun PlayerTab(vm: AppViewModel, a: SongAnalysis) {
 
         LoopBanner(vm)
 
-        // ---- chord chart
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        // ---- chords over the tab4u words, or the chord chart
+        if (vm.lyricsView) LyricsChart(vm, a, Modifier.weight(1f).fillMaxWidth()) { s -> dialogBeat = -1; dialogSeg = s }
+        else CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -287,7 +289,10 @@ private fun Transport(vm: AppViewModel, a: SongAnalysis) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                SimpleChip(vm)
+                Row {
+                    WordsChip(vm)
+                    SimpleChip(vm)
+                }
                 IconButton(onClick = { vm.skip(-5.0) }) { Icon(Icons.Filled.Replay5, "אחורה") }
                 Box(
                     Modifier.size(50.dp).clip(CircleShape).background(Stage.Rust).clickable { vm.togglePlay() },
@@ -359,6 +364,22 @@ private fun SimpleChip(vm: AppViewModel) {
             .background(if (on) Stage.Mustard else Stage.Paper)
             .border(1.dp, if (on) Stage.Mustard else Stage.PaperDark, RoundedCornerShape(50))
             .clickable { vm.toggleSimple() }
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+    )
+}
+
+/** Switch between the bar chart and the chords over the tab4u words. */
+@Composable
+private fun WordsChip(vm: AppViewModel) {
+    val on = vm.lyricsView
+    Text(
+        "מילים",
+        style = MaterialTheme.typography.labelSmall,
+        color = if (on) Stage.OnAccent else Stage.InkSoft,
+        modifier = Modifier.padding(horizontal = 3.dp).clip(RoundedCornerShape(50))
+            .background(if (on) Stage.Rust else Stage.Paper)
+            .border(1.dp, if (on) Stage.Rust else Stage.PaperDark, RoundedCornerShape(50))
+            .clickable { vm.toggleLyricsView() }
             .padding(horizontal = 8.dp, vertical = 3.dp)
     )
 }

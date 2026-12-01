@@ -122,7 +122,10 @@ fun DetailsTab(vm: AppViewModel, a: SongAnalysis) {
                     style = MaterialTheme.typography.bodySmall, color = Stage.InkSoft
                 )
                 Spacer(Modifier.height(6.dp))
-                OutlinedButton(onClick = { confirm = true }) { Text("לנתח מחדש") }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { confirm = true }) { Text("לנתח מחדש") }
+                    ExportSongButton(vm)
+                }
             }
         }
         Spacer(Modifier.height(8.dp))
