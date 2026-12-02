@@ -269,6 +269,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * A text file with song file names (one per line): finds them among the songs on the phone,
+     * adds the ones found and scans them all. [result] gets (found, names in the list, not found).
+     */
+    fun scanList(text: String, result: (Int, Int, List<String>) -> Unit, done: () -> Unit) {
+        viewModelScope.launch {
+            val songs = withContext(Dispatchers.IO) { if (deviceSongs.isNotEmpty()) deviceSongs else store.deviceSongs() }
+            val ext = Regex("\\.(mp3|m4a|wav|ogg|opus|flac|aac|webm|mp4|3gp|amr|wma|mkv)$", RegexOption.IGNORE_CASE)
+            fun norm(x: String) = java.text.Normalizer.normalize(x.trim().replace(ext, ""), java.text.Normalizer.Form.NFC)
+                .lowercase().filter { it.isLetterOrDigit() }
+            val byFile = songs.groupBy { norm(it.fileName) }
+            val byTitle = songs.groupBy { norm(it.title) }
+            val names = text.lines().map { it.trim().trimStart('\uFEFF') }.filter { it.isNotBlank() }.distinct()
+            val found = ArrayList<Uri>()
+            val missing = ArrayList<String>()
+            for (n in names) {
+                val k = norm(n)
+                val hit = byFile[k]?.firstOrNull() ?: byTitle[k]?.firstOrNull()
+                    ?: songs.filter { k.length >= 4 && norm(it.fileName).contains(k) }.singleOrNull()
+                if (hit != null) { if (hit.uri !in found) found.add(hit.uri) } else missing.add(n)
+            }
+            result(found.size, names.size, missing)
+            if (found.isNotEmpty()) addMany(found, done)
+        }
+    }
+
     fun stopBulk() {
         bulkJob?.cancel()
         bulkJob = null

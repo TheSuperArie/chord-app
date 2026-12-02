@@ -42,6 +42,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -94,6 +97,39 @@ fun LibraryScreen(vm: AppViewModel) {
         if (uris.isNotEmpty()) {
             Toast.makeText(context, "נוספו ${uris.size} שירים — סורק אחד אחרי השני", Toast.LENGTH_SHORT).show()
             vm.addMany(uris) { vm.exportCorrections { t, n, m -> export = Triple(t, n, m) } }
+        }
+    }
+    // a text file with song names (one per line): find them on the phone and scan them all
+    var listResult by remember { mutableStateOf<Triple<Int, Int, List<String>>?>(null) }
+    val namesPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val text = try {
+                context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+            } catch (_: Exception) { "" }
+            if (text.isBlank()) Toast.makeText(context, "לא הצלחתי לקרוא את הקובץ", Toast.LENGTH_SHORT).show()
+            else vm.scanList(text, { f, t, m -> listResult = Triple(f, t, m) }) {
+                vm.exportCorrections { t, n, m -> export = Triple(t, n, m) }
+            }
+        }
+    }
+    listResult?.let { (found, total, missing) ->
+        if (missing.isNotEmpty() || found == 0) AlertDialog(
+            onDismissRequest = { listResult = null },
+            containerColor = Stage.Cream,
+            title = { Text("נמצאו $found מתוך $total שירים") },
+            text = {
+                Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                    Text(
+                        (if (found > 0) "הסריקה התחילה. " else "") + "לא נמצאו בטלפון:",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    missing.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = Stage.InkSoft) }
+                }
+            },
+            confirmButton = { TextButton(onClick = { listResult = null }) { Text("אישור") } }
+        ) else LaunchedEffect(listResult) {
+            Toast.makeText(context, "נמצאו כל $total השירים — סורק", Toast.LENGTH_SHORT).show()
+            listResult = null
         }
     }
     export?.let { (text, n, missing) ->
@@ -225,6 +261,20 @@ fun LibraryScreen(vm: AppViewModel) {
                     Icon(Icons.Filled.LibraryMusic, null)
                     Spacer(Modifier.width(8.dp))
                     Text("הוספת רשימת שירים וסריקה של כולם")
+                }
+            }
+            item {
+                OutlinedButton(
+                    onClick = {
+                        if (!hasPermission) permLauncher.launch(permissions)
+                        else namesPicker.launch(arrayOf("text/*", "application/octet-stream"))
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Icon(Icons.Filled.FolderOpen, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("סריקה לפי קובץ רשימה (שמות שירים)")
                 }
             }
             if (vm.recents.isNotEmpty()) {

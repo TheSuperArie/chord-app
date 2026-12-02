@@ -18,6 +18,8 @@ data class SongFile(
     val durationMs: Long,
     val size: Long,
     val isVideo: Boolean,
+    /** File name on the phone (without extension), for matching song lists. */
+    val fileName: String = "",
 )
 
 data class Recent(
@@ -39,7 +41,7 @@ class SongStore(private val context: Context) {
         val out = ArrayList<SongFile>()
         val audioProj = arrayOf(
             MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
-            MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.SIZE,
+            MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.SIZE, MediaStore.Audio.Media.DISPLAY_NAME,
         )
         try {
             context.contentResolver.query(
@@ -54,7 +56,8 @@ class SongStore(private val context: Context) {
                             ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id),
                             c.getString(1) ?: "ללא שם",
                             c.getString(2)?.takeIf { it != "<unknown>" } ?: "",
-                            c.getLong(3), c.getLong(4), false
+                            c.getLong(3), c.getLong(4), false,
+                            c.getString(5)?.substringBeforeLast('.') ?: ""
                         )
                     )
                 }
@@ -62,7 +65,7 @@ class SongStore(private val context: Context) {
         } catch (_: Exception) {}
         val videoProj = arrayOf(
             MediaStore.Video.Media._ID, MediaStore.Video.Media.TITLE,
-            MediaStore.Video.Media.DURATION, MediaStore.Video.Media.SIZE,
+            MediaStore.Video.Media.DURATION, MediaStore.Video.Media.SIZE, MediaStore.Video.Media.DISPLAY_NAME,
         )
         try {
             context.contentResolver.query(
@@ -75,7 +78,8 @@ class SongStore(private val context: Context) {
                     out.add(
                         SongFile(
                             ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id),
-                            c.getString(1) ?: "סרטון", "", c.getLong(2), c.getLong(3), true
+                            c.getString(1) ?: "סרטון", "", c.getLong(2), c.getLong(3), true,
+                            c.getString(4)?.substringBeforeLast('.') ?: ""
                         )
                     )
                 }
