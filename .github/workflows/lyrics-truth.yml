@@ -21,7 +21,7 @@ jobs:
       - run: pip install -q gdown rapidfuzz
       - name: download the Drive folder
         env: { FOLDER: '${{ inputs.folder }}' }
-        run: gdown --folder "$FOLDER" -O data --remaining-ok -q || gdown --folder "$FOLDER" -O data --remaining-ok
+        run: gdown --folder "$FOLDER" -O data
       - id: plan
         run: |
           m=$(python tools/lyrics/prep.py data)
