@@ -267,7 +267,7 @@ fun LibraryScreen(vm: AppViewModel) {
                 OutlinedButton(
                     onClick = {
                         if (!hasPermission) permLauncher.launch(permissions)
-                        else namesPicker.launch(arrayOf("text/*", "application/octet-stream"))
+                        else namesPicker.launch(arrayOf("*/*"))
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
