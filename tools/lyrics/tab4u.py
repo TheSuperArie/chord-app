@@ -44,12 +44,16 @@ def sheet_text(url):
     c = soup.select_one('#songContentTPL') or soup.select_one('.song_content') or soup.select_one('#songContent')
     if c is None:
         return None
-    for br in c.find_all('br'):
-        br.replace_with('\n')
-    for tr in c.find_all('tr'):
-        tr.append('\n')
-    text = c.get_text()
-    text = re.sub(r'\n[ \t]*\n[ \t\n]*', '\n\n', text)
+    rows = c.find_all('tr')
+    if rows:
+        # one table row = one line (chord line / words line); newlines inside the HTML are layout only
+        lines = [re.sub(r'[\r\n]+', '', tr.get_text()).rstrip() for tr in rows]
+    else:
+        for br in c.find_all('br'):
+            br.replace_with('\n')
+        lines = [l.rstrip() for l in c.get_text().split('\n')]
+    text = '\n'.join(lines)
+    text = re.sub(r'\n(\s*\n)+', '\n\n', text)
     return text.strip('\n')
 
 
