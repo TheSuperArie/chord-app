@@ -89,6 +89,13 @@ fun LibraryScreen(vm: AppViewModel) {
     val exportName = remember(export) { correctionsFileName() }
     var withLyrics by remember { mutableStateOf(0) }
     LaunchedEffect(export) { if (export != null) vm.lyricsCount { withLyrics = it } }
+    // a list of songs: add them all and scan them one after another, then the export opens
+    val listPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) {
+            Toast.makeText(context, "נוספו ${uris.size} שירים — סורק אחד אחרי השני", Toast.LENGTH_SHORT).show()
+            vm.addMany(uris) { vm.exportCorrections { t, n, m -> export = Triple(t, n, m) } }
+        }
+    }
     export?.let { (text, n, missing) ->
         AlertDialog(
             onDismissRequest = { export = null },
@@ -136,7 +143,7 @@ fun LibraryScreen(vm: AppViewModel) {
         AlertDialog(
             onDismissRequest = {},
             containerColor = Stage.Cream,
-            title = { Text("משלים נתוני צליל") },
+            title = { Text("סורק שירים") },
             text = {
                 Column {
                     Text(
@@ -207,6 +214,17 @@ fun LibraryScreen(vm: AppViewModel) {
                     Icon(Icons.Filled.FolderOpen, null)
                     Spacer(Modifier.width(8.dp))
                     Text("בחירת שיר מהקבצים", style = MaterialTheme.typography.titleSmall)
+                }
+            }
+            item {
+                OutlinedButton(
+                    onClick = { listPicker.launch(arrayOf("audio/*", "video/*")) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Icon(Icons.Filled.LibraryMusic, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("הוספת רשימת שירים וסריקה של כולם")
                 }
             }
             if (vm.recents.isNotEmpty()) {

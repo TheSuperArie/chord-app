@@ -274,9 +274,18 @@ def compare(truth, sh, song):
     return res
 
 
-def main(export_path, idx, words_path, out_path):
+def main(export_path, idx, words_path, out_path, sheet_path=None):
     d = json.load(open(export_path))
     song = d['songs'][int(idx)]
+    source = 'app'
+    if not song.get('lyrics'):
+        if not sheet_path or not os.path.exists(sheet_path):
+            print(f"ALIGN {song['title'][:30]!r}: no tab4u sheet - skipped")
+            return
+        song['lyrics'] = open(sheet_path, encoding='utf-8').read()
+        source = 'auto'
+    url = song['lyrics'].split('\n', 1)[0].removeprefix('טאב4יו:').strip() if song['lyrics'].startswith('טאב4יו:') else ''
+
     rec = json.load(open(words_path))  # [{w, s, e, p}]
     rec_n = [norm_word(x['w']) for x in rec]
     keep = [i for i, w in enumerate(rec_n) if w]
@@ -302,7 +311,7 @@ def main(export_path, idx, words_path, out_path):
     f, reverse, sh, truth, marks, n = best
     matched = sum(1 for j in path if j >= 0)
     out = dict(
-        title=song['title'], file=song.get('file'), engine=song.get('eng'),
+        title=song['title'], file=song.get('file'), engine=song.get('eng'), sheet=source, url=url,
         shift=sh, reverse=reverse, fit=round(f, 4),
         words_recognised=len(rec_n), words_sheet=len(ws), words_matched=matched,
         passes=len(ps), beats=len(song['beats']), beats_labeled=sum(1 for c in truth if c is not None),
@@ -312,10 +321,10 @@ def main(export_path, idx, words_path, out_path):
     )
     json.dump(out, open(out_path, 'w'), ensure_ascii=False, indent=1)
     c = out['compare']['app']
-    print(f"ALIGN {song['title'][:30]!r}: words {matched}/{len(rec_n)} matched (sheet {len(ws)}), passes {len(ps)}, "
+    print(f"ALIGN {song['title'][:30]!r} [{source}]: words {matched}/{len(rec_n)} matched (sheet {len(ws)}), passes {len(ps)}, "
           f"shift {sh}, reverse {reverse}, fit {f:.3f}, labeled {out['beats_labeled']}/{out['beats']} beats | "
           f"app root {c['root']} fam {c['fam']} exact {c['exact']}")
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

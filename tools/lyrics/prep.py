@@ -37,7 +37,7 @@ def main(data):
     plan, seen = [], set()
     for f, d in sorted(exports, key=lambda e: e[1].get('exported', ''), reverse=True):
         for i, s in enumerate(d['songs']):
-            if not s.get('lyrics') or s['title'] in seen:
+            if s['title'] in seen:
                 continue
             want = norm(s.get('file') or s['title'])
             best = max(audio, key=lambda a: (norm(os.path.basename(a)) == want, ratio(norm(os.path.basename(a)), want)), default=None)
@@ -48,9 +48,10 @@ def main(data):
                 print(f"PREP no audio for {s['title']!r} (best {os.path.basename(best)!r} {sc:.0f})", file=sys.stderr)
                 continue
             seen.add(s['title'])
-            plan.append(dict(n=len(plan), export=os.path.relpath(f, data), idx=i, audio=os.path.relpath(best, data)))
-    no_sheet = sum(1 for _, d in exports for s in d['songs'] if not s.get('lyrics'))
-    print(f"PREP songs to align={len(plan)} (songs without a tab4u sheet: {no_sheet})", file=sys.stderr)
+            plan.append(dict(n=len(plan), export=os.path.relpath(f, data), idx=i, audio=os.path.relpath(best, data),
+                             title=s['title'], has_sheet=bool(s.get('lyrics'))))
+    no_sheet = sum(1 for p in plan if not p['has_sheet'])
+    print(f"PREP songs to align={len(plan)} (without a tab4u sheet from the app, fetched automatically: {no_sheet})", file=sys.stderr)
     json.dump(plan, open(os.path.join(data, 'plan.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({'include': [dict(n=p['n']) for p in plan]}))
 

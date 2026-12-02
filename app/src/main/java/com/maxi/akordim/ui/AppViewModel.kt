@@ -224,6 +224,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     val result = an.analyze(audio)
                     an.lastFeatures?.let { store.saveFeatures(r.key, it) }
                     if (store.loadAnalysis(r.key) == null) store.saveAnalysis(r.key, result)
+                    // songs added from a list were never opened: give them their line in the library
+                    store.recent(r.key)?.takeIf { it.summary.isBlank() }?.let {
+                        store.saveRecent(it.copy(summary = "${result.key.name()} · ${result.bpm.toInt()} BPM · ${result.beatsPerBar}/4"))
+                    }
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (_: Throwable) {
@@ -235,6 +239,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 bulk = null
                 refreshRecents()
                 if (isActive) done()
+            }
+        }
+    }
+
+    /**
+     * A list of songs picked at once: added to the library (no playing), then all of them are
+     * listened to one after another by [completeLibrary]; [done] runs when the pass finishes.
+     */
+    fun addMany(uris: List<Uri>, done: () -> Unit) {
+        if (uris.isEmpty() || bulkJob?.isActive == true) return
+        bulk = Triple(0, 0, "")
+        viewModelScope.launch(Dispatchers.IO) {
+            val now = System.currentTimeMillis()
+            uris.forEachIndexed { i, uri ->
+                try {
+                    getApplication<Application>().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } catch (_: Exception) {}
+                val (name, size) = store.describe(uri)
+                val key = store.cacheKey(uri, size)
+                val old = store.recent(key)
+                store.saveRecent(old?.copy(opened = now - i) ?: Recent(uri.toString(), name, key, now - i, 0, 0, ""))
+            }
+            withContext(Dispatchers.Main) {
+                bulk = null
+                refreshRecents()
+                completeLibrary(done)
             }
         }
     }

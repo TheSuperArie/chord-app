@@ -9,6 +9,9 @@ for f in sorted(glob.glob(os.path.join(src, '**', '*.json'), recursive=True)):
     slug = re.sub(r'[\W_]+', '-', r['title']).strip('-')[:40]
     json.dump(r, open(os.path.join(dst, f"{slug}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     rows.append(r)
+    r['ok'] = r['words_matched'] >= 0.35 * max(r['words_recognised'], 1) and r['beats_labeled'] > 0
+    if not r['ok']:
+        continue  # the sheet is probably another song / version
     for k in tot:
         c = r['compare'][k]
         for m in ('root', 'fam', 'exact'):
@@ -17,11 +20,11 @@ for f in sorted(glob.glob(os.path.join(src, '**', '*.json'), recursive=True)):
 if not rows:
     sys.exit('no results')
 lines = ['# Lyrics truth - AI word timing vs the app', '',
-         '| song | words matched | labeled beats | shift | reversed | app root / family / exact | detected root / family / exact |',
-         '|---|---|---|---|---|---|---|']
+         '| song | sheet | words matched | labeled beats | shift | reversed | app root / family / exact | detected root / family / exact |',
+         '|---|---|---|---|---|---|---|---|']
 for r in rows:
     a, d = r['compare']['app'], r['compare']['detected']
-    lines.append(f"| {r['title'][:30]} | {r['words_matched']}/{r['words_recognised']} | {r['beats_labeled']}/{r['beats']} | {r['shift']} | {r['reverse']} | "
+    lines.append(f"| {r['title'][:30]}{'' if r['ok'] else ' (not counted)'} | {r.get('sheet', 'app')} | {r['words_matched']}/{r['words_recognised']} | {r['beats_labeled']}/{r['beats']} | {r['shift']} | {r['reverse']} | "
                  f"{a['root']} / {a['fam']} / {a['exact']} | {d['root']} / {d['fam']} / {d['exact']} |")
 lines.append('')
 for k, t in tot.items():

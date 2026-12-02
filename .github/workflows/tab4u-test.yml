@@ -1,0 +1,23 @@
+name: tab4u fetch test
+on:
+  workflow_dispatch:
+    inputs:
+      title: { description: song name, default: 'יש בי אהבה' }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q requests beautifulsoup4 numpy
+      - env: { TITLE: '${{ inputs.title }}' }
+        run: |
+          python tools/lyrics/tab4u.py "$TITLE" sheet.txt
+          python - <<'PY'
+          import sys; sys.path.insert(0, 'tools/lyrics'); sys.path.insert(0, 'tools/harness')
+          import align
+          sh = align.parse_sheet(open('sheet.txt', encoding='utf-8').read())
+          print('lines', len(sh), 'chord lines', sum(1 for c, w, _ in sh if c), 'paired with words', sum(1 for c, w, _ in sh if c and w))
+          print('chords', [t for c, w, _ in sh for t, _, _ in c][:24])
+          PY
