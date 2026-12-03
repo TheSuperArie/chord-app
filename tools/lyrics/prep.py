@@ -7,7 +7,8 @@ AUDIO = ('.mp3', '.m4a', '.wav', '.ogg', '.opus', '.flac', '.aac', '.webm', '.mp
 
 
 def norm(s):
-    s = unicodedata.normalize('NFC', os.path.splitext(s)[0]).lower()
+    s = re.sub(r'\.(' + '|'.join(e[1:] for e in AUDIO) + r')$', '', s, flags=re.I)  # not "01. name"
+    s = unicodedata.normalize('NFC', s).lower()
     return re.sub(r'[\W_]+', '', s)
 
 
