@@ -621,6 +621,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         updateSegments(a, segs)
     }
 
+    /** Quick review: this chord (or [chord] instead) is right. */
+    fun confirmAt(index: Int, chord: Chord? = null) {
+        val a = analysis ?: return
+        val segs = a.segments.mapIndexed { i, s -> if (i == index) s.copy(chord = chord ?: s.chord, confirmed = true) else s }
+        updateSegments(a, segs)
+    }
+
+    /** Full-screen quick review of the song's chords, one after another. */
+    var reviewMode by mutableStateOf(false)
+
     fun resetChord(index: Int) {
         val a = analysis ?: return
         val segs = a.segments.mapIndexed { i, s -> if (i == index) s.copy(chord = s.detected) else s }
@@ -632,7 +642,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val merged = ArrayList<com.maxi.akordim.analysis.ChordSegment>()
         for (s in segs) {
             val last = merged.lastOrNull()
-            if (last != null && last.chord == s.chord && last.detected == s.detected && last.endBeat == s.startBeat) {
+            if (last != null && last.chord == s.chord && last.detected == s.detected && last.confirmed == s.confirmed &&
+                last.endBeat == s.startBeat) {
                 merged[merged.size - 1] = last.copy(endBeat = s.endBeat, end = s.end)
             } else merged.add(s)
         }

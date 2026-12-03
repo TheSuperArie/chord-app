@@ -15,6 +15,8 @@ data class ChordSegment(
     val detected: Chord, // what the recognizer chose, before any user edit
     val alternatives: List<Chord>,
     val confidence: Float,
+    /** The user listened and said this chord is right (quick review), even if unchanged. */
+    val confirmed: Boolean = false,
 )
 
 data class SongAnalysis(
@@ -119,6 +121,7 @@ data class SongAnalysis(
                     put("s", s.start); put("e", s.end)
                     put("c", s.chord.encode()); put("d", s.detected.encode())
                     put("conf", s.confidence.toDouble())
+                    if (s.confirmed) put("ok", true)
                     put("alt", JSONArray().also { b -> s.alternatives.forEach { b.put(it.encode()) } })
                 })
             }
@@ -145,7 +148,8 @@ data class SongAnalysis(
                         s.getInt("sb"), s.getInt("eb"), s.getDouble("s"), s.getDouble("e"),
                         Chord.decode(s.getString("c")), Chord.decode(s.getString("d")),
                         (0 until alts.length()).map { Chord.decode(alts.getString(it)) },
-                        s.getDouble("conf").toFloat()
+                        s.getDouble("conf").toFloat(),
+                        s.optBoolean("ok", false)
                     )
                 },
                 sections = o.optJSONArray("secs")?.let { arr ->

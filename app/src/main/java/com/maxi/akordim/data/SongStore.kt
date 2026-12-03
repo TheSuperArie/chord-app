@@ -116,7 +116,7 @@ class SongStore(private val context: Context) {
         when {
             o == null -> null
             o.optInt("v") == ENGINE_VERSION -> SongAnalysis.fromJson(o)
-            else -> SongAnalysis.fromJson(o).takeIf { a -> a.segments.any { it.chord != it.detected } }
+            else -> SongAnalysis.fromJson(o).takeIf { a -> a.segments.any { it.chord != it.detected || it.confirmed } }
         }
     } catch (_: Exception) {
         null
@@ -158,6 +158,10 @@ class SongStore(private val context: Context) {
                 put("downbeatPhase", a.downbeatPhase)
                 put("tuning", a.tuningCents)
                 put("edited", edited)
+                // share of the song the user checked (confirmed or changed) - 1.0 = fully reviewed
+                val total = a.segments.sumOf { it.endBeat - it.startBeat }.coerceAtLeast(1)
+                put("reviewed", Math.round(1000.0 * a.segments.filter { it.confirmed || it.chord != it.detected }
+                    .sumOf { it.endBeat - it.startBeat } / total) / 1000.0)
                 put("eng", a.engine)
                 put("ms", a.analysisMillis)
                 loadLyrics(r.key).takeIf { it.isNotBlank() }?.let { put("lyrics", it) }
@@ -172,6 +176,7 @@ class SongStore(private val context: Context) {
                             put("chord", s.chord.name()); put("c", s.chord.encode())
                             put("detected", s.detected.name()); put("d", s.detected.encode())
                             put("fixed", s.chord != s.detected)
+                            put("ok", s.confirmed)
                         })
                     }
                 })

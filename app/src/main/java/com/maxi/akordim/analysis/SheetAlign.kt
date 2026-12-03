@@ -38,6 +38,7 @@ class SheetMatch(
 )
 
 object SheetAlign {
+    private val HEBREW = Regex("[\u0590-\u05FF]")
     private val TOKEN = Regex("^([A-Ga-g])([#b]?)([^/\\s]*)(?:/([A-Ga-g][#b]?))?$")
     private val LETTER = mapOf('C' to 0, 'D' to 2, 'E' to 4, 'F' to 5, 'G' to 7, 'A' to 9, 'B' to 11)
     private val NOISE = Regex("^\\(?[xX×]\\d+\\)?$|^\\d+[xX×]$|^N\\.?C\\.?$|^[|:/\\-–*.]+$")
@@ -104,11 +105,17 @@ object SheetAlign {
                 cl != null -> {
                     val next = raw.getOrNull(i + 1)?.replace(' ', ' ')?.trimEnd()
                     val words = if (next != null && next.isNotBlank() && chordLine(next) == null && !isLabel(next.trim())) next else null
-                    val chords = cl.mapIndexed { k, (tok, col) ->
+                    // over Hebrew words tab4u's chord line runs left to right: the first chord in the
+                    // text is the one at the END of the sung line - so reverse it and count columns
+                    // from the start (right side) of the words
+                    val hebrew = words != null && HEBREW.containsMatchIn(words)
+                    val len = maxOf(line.length, words?.length ?: 0)
+                    val ordered = if (hebrew) cl.reversed().map { (tok, col) -> tok to maxOf(0, len - col - tok.length) } else cl
+                    val chords = ordered.mapIndexed { k, (tok, col) ->
                         starts.add(k == 0)
                         SheetChord(tok, parseChord(tok)!!, col, seq.size).also { seq.add(it) }
                     }
-                    out.add(SheetLine(if (words != null) LineKind.WORDS else LineKind.CHORDS, chords, words ?: "", line.length))
+                    out.add(SheetLine(if (words != null) LineKind.WORDS else LineKind.CHORDS, chords, words ?: "", len))
                     if (words != null) i++
                 }
                 else -> {

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -73,6 +74,10 @@ fun SongScreen(vm: AppViewModel) {
         Tab4uScreen(vm)
         return
     }
+    if (a != null && vm.reviewMode) {
+        ReviewScreen(vm, a)
+        return
+    }
     if (a != null && vm.showSheet) {
         androidx.activity.compose.BackHandler { vm.showSheet = false }
         SheetScreen(vm, a)
@@ -113,6 +118,9 @@ fun SongScreen(vm: AppViewModel) {
             if (a != null) {
                 IconButton(onClick = { if (vm.lyrics.isBlank()) vm.showTab4u = true else vm.showLyrics = true }, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Filled.Edit, "מילים", tint = if (vm.lyrics.isNotBlank()) Stage.Mustard else Stage.Ink)
+                }
+                IconButton(onClick = { vm.reviewMode = true }, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Filled.DoneAll, "בדיקת אקורדים", tint = Stage.Teal)
                 }
                 IconButton(onClick = { vm.showSheet = true }, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Filled.Description, "דף אקורדים", tint = Stage.Ink)

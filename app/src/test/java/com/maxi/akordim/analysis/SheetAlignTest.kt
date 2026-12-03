@@ -7,6 +7,7 @@ import org.junit.Test
 
 /** Chords over the tab4u words: parsing the saved sheet and lining the song's chords up with it. */
 class SheetAlignTest {
+    // tab4u writes chord lines left to right over the Hebrew words, so they read reversed here
     private val sheetText = """
 טאב4יו: https://www.tab4u.com/tabs/songs/1_x.html
 
@@ -15,15 +16,15 @@ class SheetAlignTest {
 פתיחה:
 E
 
-E B* Aadd9        F#m      E
+E        F#m      Aadd9 B* E
 אלפיים שנה    אני נודד
-C#m  B*     Aadd9      F#m       E
+E      F#m     Aadd9   B*    C#m
 מחפש את הארץ  אותה אני    אוהב
 
 פזמון:
-Aadd9  C#m E/Eb E     B*
+B*  E   E/Eb  C#m   Aadd9
 אני מאמין   באמונה שלמה
- E     B*  x2
+ B*     E  x2
 אהבת ישראל  בנשמה
 """.trimIndent()
 
