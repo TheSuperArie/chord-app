@@ -1,0 +1,696 @@
+{
+ "title": "אדון שוקו",
+ "file": "אדון שוקו",
+ "engine": "ai",
+ "sheet": "auto",
+ "url": "https://www.tab4u.com/tabs/songs/3110_%D7%90%D7%A8%D7%99%D7%A7_%D7%90%D7%99%D7%99%D7%A0%D7%A9%D7%98%D7%99%D7%99%D7%9F_%D7%95%D7%99%D7%95%D7%A0%D7%99_%D7%A8%D7%9B%D7%98%D7%A8_-_%D7%90%D7%93%D7%95%D7%9F_%D7%A9%D7%95%D7%A7%D7%95.html",
+ "shift": 0,
+ "reverse": true,
+ "fit": 0.6748,
+ "words_recognised": 167,
+ "words_sheet": 173,
+ "words_matched": 157,
+ "passes": 2,
+ "beats": 337,
+ "beats_labeled": 259,
+ "events": [
+  {
+   "beat": 12,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 17,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 24,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 32,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 36,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 40,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 43,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 48,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 55,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 58,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 62,
+   "tok": "A",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 63,
+   "tok": "Cm",
+   "code": "0:MIN:0"
+  },
+  {
+   "beat": 67,
+   "tok": "D",
+   "code": "2:MAJ:2"
+  },
+  {
+   "beat": 70,
+   "tok": "Cm",
+   "code": "0:MIN:0"
+  },
+  {
+   "beat": 71,
+   "tok": "D",
+   "code": "2:MAJ:2"
+  },
+  {
+   "beat": 73,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 77,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 98,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 103,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 107,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 114,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 117,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 123,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 127,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 136,
+   "tok": "A",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 137,
+   "tok": "Cm",
+   "code": "0:MIN:0"
+  },
+  {
+   "beat": 141,
+   "tok": "D",
+   "code": "2:MAJ:2"
+  },
+  {
+   "beat": 144,
+   "tok": "Cm",
+   "code": "0:MIN:0"
+  },
+  {
+   "beat": 145,
+   "tok": "D",
+   "code": "2:MAJ:2"
+  },
+  {
+   "beat": 148,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 153,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 196,
+   "tok": "A",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 203,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 206,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 208,
+   "tok": "F#m",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 209,
+   "tok": "C#",
+   "code": "1:MAJ:1"
+  },
+  {
+   "beat": 213,
+   "tok": "F#m",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 213,
+   "tok": "Bm",
+   "code": "11:MIN:11"
+  },
+  {
+   "beat": 217,
+   "tok": "Dm",
+   "code": "2:MIN:2"
+  },
+  {
+   "beat": 217,
+   "tok": "E",
+   "code": "4:MAJ:4"
+  },
+  {
+   "beat": 220,
+   "tok": "A",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 220,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 222,
+   "tok": "C",
+   "code": "0:MAJ:0"
+  },
+  {
+   "beat": 222,
+   "tok": "C/B",
+   "code": "0:MAJ:11"
+  },
+  {
+   "beat": 229,
+   "tok": "Am",
+   "code": "9:MIN:9"
+  },
+  {
+   "beat": 231,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 233,
+   "tok": "C",
+   "code": "0:MAJ:0"
+  },
+  {
+   "beat": 233,
+   "tok": "C/B",
+   "code": "0:MAJ:11"
+  },
+  {
+   "beat": 240,
+   "tok": "A",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 242,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 244,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 257,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 264,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 264,
+   "tok": "C/C#",
+   "code": "0:MAJ:1"
+  },
+  {
+   "beat": 271,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 278,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 290,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 295,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 300,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 310,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 314,
+   "tok": "C7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 318,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 321,
+   "tok": "D7",
+   "code": "2:DOM7:2"
+  },
+  {
+   "beat": 326,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  },
+  {
+   "beat": 327,
+   "tok": "G",
+   "code": "7:MAJ:7"
+  }
+ ],
+ "truth": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "9:MAJ:9",
+  "0:MIN:0",
+  "0:MIN:0",
+  "0:MIN:0",
+  "0:MIN:0",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "0:MIN:0",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  "9:MAJ:9",
+  "0:MIN:0",
+  "0:MIN:0",
+  "0:MIN:0",
+  "0:MIN:0",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "0:MIN:0",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "2:MAJ:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "6:MIN:6",
+  "1:MAJ:1",
+  "1:MAJ:1",
+  "1:MAJ:1",
+  "1:MAJ:1",
+  "11:MIN:11",
+  "11:MIN:11",
+  "11:MIN:11",
+  "11:MIN:11",
+  "4:MAJ:4",
+  "4:MAJ:4",
+  "4:MAJ:4",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "9:MIN:9",
+  "9:MIN:9",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "0:MAJ:11",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  null,
+  null,
+  null,
+  null,
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "0:MAJ:1",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  null,
+  null,
+  null,
+  null,
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  null,
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "2:DOM7:2",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  "7:MAJ:7",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "compare": {
+  "app": {
+   "n": 259,
+   "root": 0.703,
+   "fam": 0.703,
+   "exact": 0.564
+  },
+  "detected": {
+   "n": 259,
+   "root": 0.703,
+   "fam": 0.703,
+   "exact": 0.564
+  }
+ }
+}

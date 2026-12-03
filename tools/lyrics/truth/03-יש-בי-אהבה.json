@@ -6,13 +6,13 @@
  "url": "https://www.tab4u.com/tabs/songs/745_%D7%90%D7%A8%D7%99%D7%A7_%D7%90%D7%99%D7%99%D7%A0%D7%A9%D7%98%D7%99%D7%99%D7%9F_-_%D7%99%D7%A9_%D7%91%D7%99_%D7%90%D7%94%D7%91%D7%94.html",
  "shift": 0,
  "reverse": true,
- "fit": 0.6207,
- "words_recognised": 175,
+ "fit": 0.6226,
+ "words_recognised": 174,
  "words_sheet": 186,
  "words_matched": 174,
  "passes": 2,
  "beats": 356,
- "beats_labeled": 284,
+ "beats_labeled": 283,
  "events": [
   {
    "beat": 9,
@@ -230,7 +230,7 @@
    "code": "5:MAJ:5"
   },
   {
-   "beat": 97,
+   "beat": 94,
    "tok": "F",
    "code": "5:MAJ:5"
   },
@@ -605,7 +605,7 @@
    "code": "5:MAJ:5"
   },
   {
-   "beat": 281,
+   "beat": 282,
    "tok": "G",
    "code": "7:MAJ:7"
   },
@@ -1022,7 +1022,7 @@
   null,
   null,
   null,
-  "7:MAJ:7",
+  null,
   "7:MAJ:7",
   "0:MAJ:0",
   "0:MAJ:0",
@@ -1100,16 +1100,16 @@
  ],
  "compare": {
   "app": {
-   "n": 284,
-   "root": 0.335,
-   "fam": 0.335,
-   "exact": 0.0
+   "n": 283,
+   "root": 0.336,
+   "fam": 0.336,
+   "exact": 0.279
   },
   "detected": {
-   "n": 284,
-   "root": 0.335,
-   "fam": 0.335,
-   "exact": 0.0
+   "n": 283,
+   "root": 0.336,
+   "fam": 0.336,
+   "exact": 0.279
   }
  }
 }

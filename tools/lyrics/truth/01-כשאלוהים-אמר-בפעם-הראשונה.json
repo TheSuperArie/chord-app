@@ -6,13 +6,13 @@
  "url": "https://www.tab4u.com/tabs/songs/68986_%D7%9E%D7%AA%D7%99_%D7%9B%D7%A1%D7%A4%D7%99_-_%D7%9B%D7%A9%D7%90%D7%9C%D7%95%D7%94%D7%99%D7%9D_%D7%90%D7%9E%D7%A8_%D7%91%D7%A4%D7%A2%D7%9D_%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94.html",
  "shift": 2,
  "reverse": true,
- "fit": 0.4984,
- "words_recognised": 387,
+ "fit": 0.499,
+ "words_recognised": 302,
  "words_sheet": 247,
  "words_matched": 217,
- "passes": 1,
+ "passes": 4,
  "beats": 524,
- "beats_labeled": 381,
+ "beats_labeled": 395,
  "events": [
   {
    "beat": 22,
@@ -35,7 +35,7 @@
    "code": "11:MIN:11"
   },
   {
-   "beat": 37,
+   "beat": 31,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -75,7 +75,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 55,
+   "beat": 53,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -95,12 +95,12 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 63,
+   "beat": 62,
    "tok": "F",
    "code": "7:MAJ:7"
   },
   {
-   "beat": 63,
+   "beat": 62,
    "tok": "F#",
    "code": "8:MAJ:8"
   },
@@ -150,7 +150,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 86,
+   "beat": 84,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -180,7 +180,7 @@
    "code": "6:MAJ:6"
   },
   {
-   "beat": 98,
+   "beat": 99,
    "tok": "A",
    "code": "11:MAJ:11"
   },
@@ -245,17 +245,17 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 128,
+   "beat": 132,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 135,
+   "beat": 137,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 135,
+   "beat": 137,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
@@ -270,12 +270,12 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 144,
+   "beat": 146,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 144,
+   "beat": 146,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
@@ -290,17 +290,17 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 152,
+   "beat": 151,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 152,
+   "beat": 151,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
   {
-   "beat": 152,
+   "beat": 151,
    "tok": "Cm",
    "code": "2:MIN:2"
   },
@@ -310,7 +310,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 160,
+   "beat": 161,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -330,7 +330,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 167,
+   "beat": 168,
    "tok": "Eb",
    "code": "5:MAJ:5"
   },
@@ -375,12 +375,22 @@
    "code": "9:MAJ:9"
   },
   {
-   "beat": 198,
+   "beat": 189,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 198,
+   "beat": 189,
+   "tok": "Em",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 191,
+   "tok": "Eb",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 218,
    "tok": "Em",
    "code": "6:MIN:6"
   },
@@ -420,37 +430,12 @@
    "code": "8:DOM7:8"
   },
   {
-   "beat": 233,
+   "beat": 231,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
   {
-   "beat": 235,
-   "tok": "G",
-   "code": "9:MAJ:9"
-  },
-  {
-   "beat": 238,
-   "tok": "Am",
-   "code": "11:MIN:11"
-  },
-  {
-   "beat": 238,
-   "tok": "Em",
-   "code": "6:MIN:6"
-  },
-  {
-   "beat": 257,
-   "tok": "Em",
-   "code": "6:MIN:6"
-  },
-  {
-   "beat": 257,
-   "tok": "B7",
-   "code": "1:DOM7:1"
-  },
-  {
-   "beat": 265,
+   "beat": 263,
    "tok": "Em",
    "code": "6:MIN:6"
   },
@@ -460,17 +445,17 @@
    "code": "11:MIN:11"
   },
   {
-   "beat": 268,
+   "beat": 273,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 275,
+   "beat": 276,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
   {
-   "beat": 278,
+   "beat": 277,
    "tok": "Cm",
    "code": "2:MIN:2"
   },
@@ -480,7 +465,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 281,
+   "beat": 283,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -500,7 +485,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 289,
+   "beat": 291,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -520,12 +505,12 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 298,
+   "beat": 299,
    "tok": "F",
    "code": "7:MAJ:7"
   },
   {
-   "beat": 298,
+   "beat": 299,
    "tok": "F#",
    "code": "8:MAJ:8"
   },
@@ -535,7 +520,7 @@
    "code": "10:MIN:10"
   },
   {
-   "beat": 308,
+   "beat": 307,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -545,12 +530,12 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 310,
+   "beat": 311,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 310,
+   "beat": 311,
    "tok": "C",
    "code": "2:MAJ:2"
   },
@@ -570,12 +555,12 @@
    "code": "11:MAJ:11"
   },
   {
-   "beat": 319,
+   "beat": 317,
    "tok": "Em",
    "code": "6:MIN:6"
   },
   {
-   "beat": 321,
+   "beat": 324,
    "tok": "Am",
    "code": "11:MIN:11"
   },
@@ -605,12 +590,12 @@
    "code": "6:MAJ:6"
   },
   {
-   "beat": 333,
+   "beat": 335,
    "tok": "A",
    "code": "11:MAJ:11"
   },
   {
-   "beat": 335,
+   "beat": 337,
    "tok": "C#m",
    "code": "3:MIN:3"
   },
@@ -650,7 +635,7 @@
    "code": "11:MAJ:11"
   },
   {
-   "beat": 351,
+   "beat": 349,
    "tok": "Em",
    "code": "6:MIN:6"
   },
@@ -665,22 +650,22 @@
    "code": "1:DOM7:1"
   },
   {
-   "beat": 362,
+   "beat": 363,
    "tok": "Em",
    "code": "6:MIN:6"
   },
   {
-   "beat": 364,
+   "beat": 365,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 366,
+   "beat": 367,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 366,
+   "beat": 367,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
@@ -735,17 +720,17 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 396,
+   "beat": 397,
    "tok": "Am",
    "code": "11:MIN:11"
   },
   {
-   "beat": 398,
+   "beat": 397,
    "tok": "Bm",
    "code": "1:MIN:1"
   },
   {
-   "beat": 399,
+   "beat": 398,
    "tok": "Cm",
    "code": "2:MIN:2"
   },
@@ -755,7 +740,7 @@
    "code": "6:MIN:6"
   },
   {
-   "beat": 403,
+   "beat": 404,
    "tok": "Eb",
    "code": "5:MAJ:5"
   },
@@ -811,6 +796,71 @@
   },
   {
    "beat": 426,
+   "tok": "Eb",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 453,
+   "tok": "Em",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 453,
+   "tok": "Eb",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 456,
+   "tok": "Abm",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 458,
+   "tok": "F#m",
+   "code": "8:MIN:8"
+  },
+  {
+   "beat": 460,
+   "tok": "Am",
+   "code": "11:MIN:11"
+  },
+  {
+   "beat": 461,
+   "tok": "Em",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 465,
+   "tok": "Gdim7",
+   "code": "9:DIM:9"
+  },
+  {
+   "beat": 467,
+   "tok": "F#7",
+   "code": "8:DOM7:8"
+  },
+  {
+   "beat": 469,
+   "tok": "Bm",
+   "code": "1:MIN:1"
+  },
+  {
+   "beat": 470,
+   "tok": "G",
+   "code": "9:MAJ:9"
+  },
+  {
+   "beat": 473,
+   "tok": "Am",
+   "code": "11:MIN:11"
+  },
+  {
+   "beat": 473,
+   "tok": "Em",
+   "code": "6:MIN:6"
+  },
+  {
+   "beat": 475,
    "tok": "Eb",
    "code": "5:MAJ:5"
   }
@@ -869,8 +919,8 @@
   "2:MIN:2",
   "2:MIN:2",
   "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
+  "11:MIN:11",
+  "11:MIN:11",
   "11:MIN:11",
   "1:MIN:1",
   "1:MIN:1",
@@ -878,10 +928,10 @@
   "2:MIN:2",
   "6:MIN:6",
   "6:MIN:6",
-  "6:MIN:6",
   "8:MAJ:8",
   "8:MAJ:8",
   "8:MAJ:8",
+  "8:MAJ:8",
   "10:MIN:10",
   "10:MIN:10",
   "10:MIN:10",
@@ -900,8 +950,8 @@
   "6:MIN:6",
   "6:MIN:6",
   "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
+  "11:MIN:11",
+  "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
   "6:MIN:6",
@@ -914,7 +964,7 @@
   "2:MAJ:2",
   "6:MAJ:6",
   "6:MAJ:6",
-  "11:MAJ:11",
+  "6:MAJ:6",
   "11:MAJ:11",
   "11:MAJ:11",
   "3:MIN:3",
@@ -944,30 +994,30 @@
   "1:DOM7:1",
   "1:DOM7:1",
   "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
   "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
   "1:MIN:1",
+  "2:MIN:2",
+  "2:MIN:2",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
   "1:MIN:1",
   "1:MIN:1",
   "2:MIN:2",
   "2:MIN:2",
   "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "1:MIN:1",
-  "1:MIN:1",
-  "1:MIN:1",
-  "1:MIN:1",
   "2:MIN:2",
-  "2:MIN:2",
-  "6:MIN:6",
-  "6:MIN:6",
   "2:MIN:2",
   "2:MIN:2",
   "2:MIN:2",
@@ -976,14 +1026,14 @@
   "2:MIN:2",
   "6:MIN:6",
   "6:MIN:6",
-  "11:MIN:11",
+  "6:MIN:6",
   "11:MIN:11",
   "1:MIN:1",
   "2:MIN:2",
   "2:MIN:2",
   "2:MIN:2",
   "6:MIN:6",
-  "5:MAJ:5",
+  "6:MIN:6",
   "5:MAJ:5",
   "5:MAJ:5",
   "5:MAJ:5",
@@ -1005,23 +1055,23 @@
   "9:MAJ:9",
   "9:MAJ:9",
   "9:MAJ:9",
-  "9:MAJ:9",
-  "9:MAJ:9",
-  "9:MAJ:9",
-  "9:MAJ:9",
-  "9:MAJ:9",
+  "6:MIN:6",
+  "6:MIN:6",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
   null,
   null,
   null,
   null,
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
+  null,
+  null,
+  null,
   null,
   null,
   null,
@@ -1047,41 +1097,42 @@
   "6:MIN:6",
   "9:DIM:9",
   "9:DIM:9",
-  "8:DOM7:8",
-  "8:DOM7:8",
   "1:MIN:1",
   "1:MIN:1",
-  "9:MAJ:9",
-  "9:MAJ:9",
-  "9:MAJ:9",
+  "1:MIN:1",
+  "1:MIN:1",
+  "1:MIN:1",
+  "1:MIN:1",
+  "1:MIN:1",
+  "1:MIN:1",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
   "6:MIN:6",
   "6:MIN:6",
   "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  "6:MIN:6",
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "1:DOM7:1",
-  "6:MIN:6",
+  "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
   "11:MIN:11",
@@ -1092,42 +1143,59 @@
   "11:MIN:11",
   "11:MIN:11",
   "1:MIN:1",
+  "2:MIN:2",
+  "2:MIN:2",
+  "2:MIN:2",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "11:MIN:11",
   "1:MIN:1",
   "1:MIN:1",
   "2:MIN:2",
   "2:MIN:2",
   "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
+  "6:MIN:6",
+  "6:MIN:6",
   "11:MIN:11",
   "1:MIN:1",
   "1:MIN:1",
   "2:MIN:2",
   "2:MIN:2",
   "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
-  "11:MIN:11",
-  "1:MIN:1",
-  "1:MIN:1",
-  "2:MIN:2",
-  "2:MIN:2",
   "6:MIN:6",
   "6:MIN:6",
   "8:MAJ:8",
   "8:MAJ:8",
   "8:MAJ:8",
-  "8:MAJ:8",
   "10:MIN:10",
   "10:MIN:10",
   "10:MIN:10",
   "10:MIN:10",
   "10:MIN:10",
-  "10:MIN:10",
+  "11:MIN:11",
+  "6:MIN:6",
   "6:MIN:6",
   "6:MIN:6",
   "2:MAJ:2",
   "2:MAJ:2",
+  "2:MAJ:2",
+  "6:MAJ:6",
+  "6:MAJ:6",
+  "6:MAJ:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "11:MIN:11",
+  "6:MIN:6",
+  "6:MIN:6",
+  "11:MIN:11",
+  "11:MIN:11",
+  "11:MIN:11",
   "2:MAJ:2",
   "2:MAJ:2",
   "6:MAJ:6",
@@ -1135,24 +1203,6 @@
   "6:MAJ:6",
   "11:MAJ:11",
   "11:MAJ:11",
-  "6:MIN:6",
-  "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
-  "11:MIN:11",
-  "11:MIN:11",
-  "6:MIN:6",
-  "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
-  "11:MIN:11",
-  "2:MAJ:2",
-  "2:MAJ:2",
-  "6:MAJ:6",
-  "11:MAJ:11",
-  "11:MAJ:11",
-  "3:MIN:3",
-  "3:MIN:3",
   "3:MIN:3",
   "3:MIN:3",
   "3:MIN:3",
@@ -1165,8 +1215,8 @@
   "2:MAJ:2",
   "6:MAJ:6",
   "11:MAJ:11",
-  "11:MAJ:11",
-  "11:MAJ:11",
+  "6:MIN:6",
+  "6:MIN:6",
   "6:MIN:6",
   "6:MIN:6",
   "6:MIN:6",
@@ -1178,6 +1228,7 @@
   "1:DOM7:1",
   "1:DOM7:1",
   "1:DOM7:1",
+  "1:DOM7:1",
   "6:MIN:6",
   "6:MIN:6",
   "11:MIN:11",
@@ -1189,7 +1240,6 @@
   "1:MIN:1",
   "1:MIN:1",
   "1:MIN:1",
-  "1:MIN:1",
   "2:MIN:2",
   "6:MIN:6",
   "6:MIN:6",
@@ -1212,14 +1262,14 @@
   "2:MIN:2",
   "6:MIN:6",
   "6:MIN:6",
-  "11:MIN:11",
-  "11:MIN:11",
+  "6:MIN:6",
   "1:MIN:1",
   "2:MIN:2",
   "2:MIN:2",
   "2:MIN:2",
+  "2:MIN:2",
   "6:MIN:6",
-  "5:MAJ:5",
+  "6:MIN:6",
   "5:MAJ:5",
   "5:MAJ:5",
   "5:MAJ:5",
@@ -1246,6 +1296,10 @@
   "5:MAJ:5",
   "5:MAJ:5",
   "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
   null,
   null,
   null,
@@ -1265,36 +1319,32 @@
   null,
   null,
   null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "8:MIN:8",
+  "8:MIN:8",
+  "11:MIN:11",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "6:MIN:6",
+  "9:DIM:9",
+  "9:DIM:9",
+  "8:DOM7:8",
+  "8:DOM7:8",
+  "1:MIN:1",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "9:MAJ:9",
+  "6:MIN:6",
+  "6:MIN:6",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
   null,
   null,
   null,
@@ -1343,16 +1393,16 @@
  ],
  "compare": {
   "app": {
-   "n": 381,
-   "root": 0.194,
-   "fam": 0.131,
-   "exact": 0.0
+   "n": 395,
+   "root": 0.19,
+   "fam": 0.147,
+   "exact": 0.137
   },
   "detected": {
-   "n": 381,
-   "root": 0.194,
-   "fam": 0.131,
-   "exact": 0.0
+   "n": 395,
+   "root": 0.19,
+   "fam": 0.147,
+   "exact": 0.137
   }
  }
 }

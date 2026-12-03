@@ -4,24 +4,19 @@
  "engine": "ai",
  "sheet": "auto",
  "url": "https://www.tab4u.com/tabs/songs/69812_%D7%A9%D7%99_%D7%A8%D7%95%D7%9F_-_%D7%91%D7%9E%D7%A8%D7%90%D7%94_%D7%A9%D7%9C%D7%A0%D7%95.html",
- "shift": 7,
+ "shift": 2,
  "reverse": true,
- "fit": 0.7335,
+ "fit": 0.7592,
  "words_recognised": 119,
  "words_sheet": 137,
- "words_matched": 5,
+ "words_matched": 4,
  "passes": 1,
  "beats": 296,
- "beats_labeled": 6,
+ "beats_labeled": 4,
  "events": [
   {
    "beat": 204,
    "tok": "C",
-   "code": "7:MAJ:7"
-  },
-  {
-   "beat": 206,
-   "tok": "G",
    "code": "2:MAJ:2"
   }
  ],
@@ -230,12 +225,12 @@
   null,
   null,
   null,
-  "7:MAJ:7",
-  "7:MAJ:7",
   "2:MAJ:2",
   "2:MAJ:2",
   "2:MAJ:2",
   "2:MAJ:2",
+  null,
+  null,
   null,
   null,
   null,
@@ -325,16 +320,16 @@
  ],
  "compare": {
   "app": {
-   "n": 6,
-   "root": 0.5,
-   "fam": 0.5,
-   "exact": 0.0
+   "n": 4,
+   "root": 0.25,
+   "fam": 0.25,
+   "exact": 0.25
   },
   "detected": {
-   "n": 6,
-   "root": 0.5,
-   "fam": 0.5,
-   "exact": 0.0
+   "n": 4,
+   "root": 0.25,
+   "fam": 0.25,
+   "exact": 0.25
   }
  }
 }

@@ -1,0 +1,806 @@
+{
+ "title": "05 נח",
+ "file": "05 נח",
+ "engine": "ai",
+ "sheet": "auto",
+ "url": "https://www.tab4u.com/tabs/songs/2091_%D7%9E%D7%AA%D7%99_%D7%9B%D7%A1%D7%A4%D7%99_%D7%95%D7%A9%D7%95%D7%A7%D7%95%D7%9C%D7%93_%D7%9E%D7%A0%D7%98%D7%94_%D7%9E%D7%A1%D7%98%D7%99%D7%A7_-_%D7%A0%D7%97.html",
+ "shift": 1,
+ "reverse": true,
+ "fit": 0.7108,
+ "words_recognised": 228,
+ "words_sheet": 157,
+ "words_matched": 107,
+ "passes": 4,
+ "beats": 372,
+ "beats_labeled": 233,
+ "events": [
+  {
+   "beat": 15,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 15,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 18,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 21,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 24,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 27,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 28,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 31,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 35,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 37,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 39,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 42,
+   "tok": "E",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 45,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 47,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 55,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 58,
+   "tok": "D",
+   "code": "3:MAJ:3"
+  },
+  {
+   "beat": 59,
+   "tok": "Dm6",
+   "code": "3:MIN:3"
+  },
+  {
+   "beat": 63,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 65,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 67,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 70,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 74,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 78,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 80,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 84,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 86,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 89,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 93,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 95,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 98,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 100,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 102,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 105,
+   "tok": "E",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 109,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 110,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 118,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 121,
+   "tok": "D",
+   "code": "3:MAJ:3"
+  },
+  {
+   "beat": 124,
+   "tok": "Dm6",
+   "code": "3:MIN:3"
+  },
+  {
+   "beat": 126,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 127,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 130,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 133,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 137,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 141,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 143,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 146,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 150,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 152,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 154,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 157,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 160,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 162,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 164,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 166,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 167,
+   "tok": "E",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 171,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 172,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 182,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 183,
+   "tok": "D",
+   "code": "3:MAJ:3"
+  },
+  {
+   "beat": 186,
+   "tok": "Dm6",
+   "code": "3:MIN:3"
+  },
+  {
+   "beat": 188,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 190,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 192,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 195,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 199,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 203,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 214,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 214,
+   "tok": "Am",
+   "code": "10:MIN:10"
+  },
+  {
+   "beat": 217,
+   "tok": "Em",
+   "code": "5:MIN:5"
+  },
+  {
+   "beat": 218,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 223,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 226,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 228,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  },
+  {
+   "beat": 231,
+   "tok": "E",
+   "code": "5:MAJ:5"
+  },
+  {
+   "beat": 234,
+   "tok": "E7",
+   "code": "5:DOM7:5"
+  },
+  {
+   "beat": 236,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 244,
+   "tok": "A",
+   "code": "10:MAJ:10"
+  },
+  {
+   "beat": 247,
+   "tok": "D",
+   "code": "3:MAJ:3"
+  },
+  {
+   "beat": 249,
+   "tok": "Dm6",
+   "code": "3:MIN:3"
+  },
+  {
+   "beat": 249,
+   "tok": "B7",
+   "code": "0:DOM7:0"
+  }
+ ],
+ "truth": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "3:MAJ:3",
+  "3:MIN:3",
+  "3:MIN:3",
+  "3:MIN:3",
+  "3:MIN:3",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "3:MAJ:3",
+  "3:MAJ:3",
+  "3:MAJ:3",
+  "3:MIN:3",
+  "3:MIN:3",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  null,
+  null,
+  "10:MAJ:10",
+  "3:MAJ:3",
+  "3:MAJ:3",
+  "3:MAJ:3",
+  "3:MIN:3",
+  "3:MIN:3",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "5:MIN:5",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  null,
+  null,
+  null,
+  "10:MIN:10",
+  "10:MIN:10",
+  "10:MIN:10",
+  "5:MIN:5",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:MAJ:5",
+  "5:DOM7:5",
+  "5:DOM7:5",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "10:MAJ:10",
+  "3:MAJ:3",
+  "3:MAJ:3",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  "0:DOM7:0",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "compare": {
+  "app": {
+   "n": 233,
+   "root": 0.627,
+   "fam": 0.605,
+   "exact": 0.429
+  },
+  "detected": {
+   "n": 233,
+   "root": 0.627,
+   "fam": 0.605,
+   "exact": 0.429
+  }
+ }
+}
