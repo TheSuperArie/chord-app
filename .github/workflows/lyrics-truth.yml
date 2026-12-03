@@ -24,6 +24,8 @@ jobs:
         run: gdown --folder "$FOLDER" -O data
       - id: plan
         run: |
+          # exports kept in the repo (sheets reduced to their tab4u link)
+          mkdir -p data && cp tools/lyrics/input/*.json data/ 2>/dev/null || true
           m=$(python tools/lyrics/prep.py data)
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
@@ -64,6 +66,7 @@ jobs:
           print("AUDIO=" + shlex.quote('data/' + p['audio']))
           print("TITLE=" + shlex.quote(p.get('title', '')))
           print("HAS_SHEET=" + ('1' if p.get('has_sheet') else ''))
+          print("URL=" + shlex.quote(p.get('url', '')))
           PY
           set -a; . ./job.env; set +a
           cp "$AUDIO" "in.${AUDIO##*.}"
@@ -75,7 +78,7 @@ jobs:
       - name: tab4u sheet (when the app has none)
         run: |
           set -a; . ./job.env; set +a
-          if [ -n "$EXPORT" ] && [ -z "$HAS_SHEET" ]; then python tools/lyrics/tab4u.py "$TITLE" sheet.txt || true; fi
+          if [ -n "$EXPORT" ] && [ -z "$HAS_SHEET" ]; then python tools/lyrics/tab4u.py "${URL:-$TITLE}" sheet.txt || true; fi
       - name: align
         run: |
           set -a; . ./job.env; set +a

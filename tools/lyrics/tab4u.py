@@ -59,7 +59,8 @@ def sheet_text(url):
 
 if __name__ == '__main__':
     title, out = sys.argv[1], sys.argv[2]
-    q, url = find(title)
+    # a tab4u link (the page he picked in the app) or a song name to search for
+    q, url = (None, title) if title.startswith('http') else find(title)
     if not url:
         print(f"TAB4U nothing found for {title!r}")
         sys.exit(1)

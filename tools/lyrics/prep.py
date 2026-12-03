@@ -49,7 +49,7 @@ def main(data):
                 continue
             seen.add(s['title'])
             plan.append(dict(n=len(plan), export=os.path.relpath(f, data), idx=i, audio=os.path.relpath(best, data),
-                             title=s['title'], has_sheet=bool(s.get('lyrics'))))
+                             title=s['title'], has_sheet=bool(s.get('lyrics')), url=s.get('tab4u_url', '')))
     no_sheet = sum(1 for p in plan if not p['has_sheet'])
     print(f"PREP songs to align={len(plan)} (without a tab4u sheet from the app, fetched automatically: {no_sheet})", file=sys.stderr)
     json.dump(plan, open(os.path.join(data, 'plan.json'), 'w'), ensure_ascii=False, indent=1)
