@@ -79,6 +79,8 @@ def load_songs(data, labels_path, minfit):
 
 def build_model(repo, torch):
     sys.path.insert(0, repo)
+    if not hasattr(np, 'float'):
+        np.float = float  # the BTC repo uses the old alias
     import yaml
     from btc_model import BTC_model
     cfg = yaml.safe_load(open(os.path.join(repo, 'run_config.yaml')))
