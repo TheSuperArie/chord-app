@@ -87,6 +87,13 @@ jobs:
           python tools/lyrics/align.py "$EXPORT" "$IDX" words.json out/song-${{ matrix.n }}.json sheet.txt
       - uses: actions/upload-artifact@v5
         with: { name: 'out-${{ matrix.n }}', path: out, retention-days: 7 }
+      - name: keep words + sheet for re-aligning without the AI step
+        if: always()
+        run: |
+          mkdir -p raw && cp job.env raw/ && cp words.json raw/ 2>/dev/null; cp sheet.txt raw/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: 'raw-${{ matrix.n }}', path: raw, retention-days: 30 }
 
   collect:
     needs: song

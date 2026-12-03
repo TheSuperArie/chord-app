@@ -1,0 +1,37 @@
+name: Lyrics re-align (no AI step)
+# Re-runs only the alignment + summary on the words/sheets saved by a 'Lyrics truth' run.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'id of the Lyrics truth run', required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  realign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q "numpy<2" rapidfuzz
+      - uses: actions/download-artifact@v5
+        with: { pattern: 'raw-*', path: raw, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}' }
+      - name: align all
+        run: |
+          mkdir -p data out && cp tools/lyrics/input/*.json data/
+          for d in raw/raw-*; do
+            n=${d##*-}
+            [ -f "$d/words.json" ] || continue
+            ( set -a; . "$d/job.env"; set +a
+              [ -n "$EXPORT" ] || exit 0
+              python tools/lyrics/align.py "$EXPORT" "$IDX" "$d/words.json" "out/song-$n.json" "$d/sheet.txt" ) || echo "song $n failed"
+          done
+      - name: summary + commit
+        run: |
+          python tools/lyrics/summary.py out tools/lyrics/truth
+          git config user.name "lyrics-truth"
+          git config user.email "actions@github.com"
+          git add tools/lyrics/truth
+          git commit -q -m "Lyrics truth (re-align of ${{ inputs.run_id }})" || exit 0
+          git pull -q --rebase && git push -q

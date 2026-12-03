@@ -125,6 +125,8 @@ except ImportError:  # local runs without rapidfuzz
 def sim(a, b):
     if not a or not b:
         return 0.0
+    if min(len(a), len(b)) <= 2:  # short words: only the same word counts
+        return 1.0 if a == b else 0.0
     return _ratio(a, b) / 100.0
 
 
@@ -168,7 +170,7 @@ def align_words(rec, ws):
         if i > 0:
             st = back[i, st]
     # keep only real matches
-    return [j if j >= 0 and S[i, j] >= 0.5 else -1 for i, j in enumerate(path)]
+    return [j if j >= 0 and S[i, j] >= 0.6 else -1 for i, j in enumerate(path)]
 
 
 def passes(path, rec_t):
@@ -248,8 +250,9 @@ def app_beats(song, field):
         if x in ('N', None) or str(x).startswith('-1'):
             continue
         r, q, b = x.split(':')
+        b = int(b) if int(b) >= 0 else int(r)  # -1 = no slash = bass on the root
         for k in range(c['sb'], c['eb']):
-            out[k] = ((int(r), q), int(b))
+            out[k] = ((int(r), q), b)
     return out
 
 
