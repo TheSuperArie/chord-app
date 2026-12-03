@@ -1,0 +1,39 @@
+name: BTC fine-tune (tab4u truth)
+# Fine-tunes the app's chord AI (BTC) on the user's songs: audio from the Drive folder, labels from
+# tools/btc/ft/labels.json. Cross-validation report first, then the final model -> tools/btc/ft/btc-ft.bin
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Google Drive folder link with the songs
+        default: https://drive.google.com/drive/folders/1OURkVAGsZQYrB5N07xLbnvqgdt5dD3KX
+      args: { description: 'finetune.py options', default: '--minfit 0.65 --evalfit 0.7 --folds 4 --lrs 3e-5,1e-4 --epochs 12' }
+permissions:
+  contents: write
+jobs:
+  ft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "numpy<2" torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "numpy<2" pyyaml gdown
+          git clone -q --depth 1 https://github.com/jayg996/BTC-ISMIR19 btc
+      - name: songs
+        env: { FOLDER: '${{ inputs.folder }}' }
+        run: gdown --folder "$FOLDER" -O data
+      - name: fine-tune
+        env: { ARGS: '${{ inputs.args }}' }
+        run: python -u tools/btc/ft/finetune.py btc data tools/btc/ft/labels.json out $ARGS
+      - name: export + commit
+        run: |
+          python tools/btc/export_bin.py out/btc-ft.npz tools/btc/ft/btc-ft.bin
+          cp out/report.json tools/btc/ft/report.json
+          git config user.name "btc-finetune"; git config user.email "actions@github.com"
+          git add tools/btc/ft/btc-ft.bin tools/btc/ft/report.json
+          git commit -q -m "BTC fine-tune ${{ github.run_number }}" && git pull -q --rebase && git push -q
