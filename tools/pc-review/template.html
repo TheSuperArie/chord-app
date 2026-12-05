@@ -79,6 +79,7 @@ input[type=file]{display:none}
   <button class="pill a" onclick="exportAll()">ייצוא לאימון</button>
   <input type="file" id="fDir" webkitdirectory multiple>
   <input type="file" id="fFiles" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac">
+  <input type="file" id="fOne" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac">
   <input type="file" id="fWork" accept=".json,application/json">
 </header>
 <main>
@@ -96,7 +97,7 @@ input[type=file]{display:none}
     <div id="stage"><div id="card"></div></div>
   </section>
 </main>
-<div id="help">רווח / אנטר = נכון והבא · 1–4 = אחת האפשרויות · A = אקורד אחר · S = מתחלף באמצע · → = הקודם · ← = דלג · P = עצירה/ניגון · L = לולאה פועלת/כבויה · C = השמעת האקורד</div>
+<div id="help">רווח / אנטר = נכון והבא · 1–4 = אחת האפשרויות · A = אקורד אחר · S = מתחלף באמצע · → = הקודם · ← = דלג · P = עצירה/ניגון · L = לולאה על האקורד / השיר ברצף (ברצף: רווח מאשר את האקורד שמתנגן) · C = השמעת האקורד</div>
 <div id="pick"><div id="pbox"></div></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -108,7 +109,8 @@ const pc = x => ((x % 12) + 12) % 12;
 const STORE = 'akordim-pc-v1:';
 let audioFiles = new Map(); // normalized name -> File
 let cur = null;             // {song, segs, beat}
-let buf = null, bufKey = null, ctx = null, src = null, playStart = 0, loopA = 0, loopB = 0, looping = true, playing = false;
+let buf = null, bufKey = null, ctx = null, src = null, playStart = 0, loopA = 0, loopB = 0, looping = true, playing = false, pausedAt = -1;
+try { looping = localStorage.getItem('akordim-pc-mode') !== 'flow'; } catch (e) {}
 let splitOpen = false;
 
 const norm = s => (s || '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
@@ -151,6 +153,8 @@ function addFiles(list) {
   if (cur && !bufKey) openSong(cur.song);
 }
 fDir.onchange = e => addFiles(e.target.files);
+fOne.onchange = async e => { const f = e.target.files[0]; if (!f || !cur) return; audioFiles.set(norm(cur.song.f), f);
+  bufKey = null; e.target.value = ''; renderList(); if (await ensureBuffer(cur.song)) playSeg(); render(); };
 fFiles.onchange = e => addFiles(e.target.files);
 fWork.onchange = async e => { const f = e.target.files[0]; if (!f) return;
   try { const d = JSON.parse(await f.text()); let n = 0;
@@ -185,9 +189,9 @@ async function ensureBuffer(s) {
   return true;
 }
 function stop() { if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } playing = false; }
-function playSeg() {
-  stop(); if (!buf || !cur) return; const g = curSeg(); if (!g) return;
-  const bt = cur.song.bt; loopA = Math.max(0, bt[g.sb] - 0.25); loopB = g.eb < bt.length ? bt[g.eb] : buf.duration;
+function playSeg(from) {
+  stop(); pausedAt = -1; if (!buf || !cur) return; const g = curSeg(); if (!g) return;
+  const bt = cur.song.bt; loopA = from >= 0 ? from : Math.max(0, bt[g.sb] - 0.25); loopB = looping && g.eb < bt.length ? bt[g.eb] : buf.duration;
   if (ctx.state === 'suspended') ctx.resume();
   src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
   if (looping) { src.loop = true; src.loopStart = loopA; src.loopEnd = loopB; }
@@ -196,8 +200,15 @@ function playSeg() {
 }
 function position() { if (!playing) return -1; const el = ctx.currentTime - playStart, len = loopB - loopA;
   return looping ? loopA + (el % len) : loopA + el; }
+let lastFollow = 0;
+function segAtTime(t) { const bt = cur.song.bt; let b = 0; while (b + 1 < bt.length && bt[b + 1] <= t) b++;
+  return cur.segs.findIndex(g => b >= g.sb && b < g.eb); }
 function tick() {
-  const t = position(); const dots = document.querySelectorAll('.bt'); const g = curSeg();
+  const t = position();
+  if (!looping && playing && cur && !pk && t >= 0) {
+    if (t >= buf.duration - 0.05) { stop(); render(); }
+    else { const j = segAtTime(t), i = curIdx(); if (j >= 0 && j !== i) { cur.beat = cur.segs[j].sb; splitOpen = false; render(); } }
+  } const dots = document.querySelectorAll('.bt'); const g = curSeg();
   if (g) dots.forEach((d, i) => { const b = g.sb + i, bt = cur.song.bt;
     d.classList.toggle('on', t >= bt[b] && t < (b + 1 < bt.length ? bt[b + 1] : 1e9)); });
   requestAnimationFrame(tick);
@@ -222,10 +233,15 @@ async function openSong(s) {
   renderList(); render();
   if (await ensureBuffer(s)) playSeg(); render();
 }
-function goto(beat) { cur.beat = beat; splitOpen = false; render(); playSeg(); }
+function goto(beat) { cur.beat = beat; splitOpen = false; render(); playSeg(looping ? -1 : (cur.song.bt[beat] ?? 0)); render(); }
 function nextUnchecked(from) { const g = cur.segs.find(x => x.sb >= from && !checked(x)); return g ? g.sb : (cur.segs.at(-1)?.eb ?? 0); }
-function confirm(code) { const i = curIdx(); if (i < 0) return; const g = cur.segs[i];
-  if (code !== undefined) g.c = code; g.ok = true; save(); goto(nextUnchecked(g.eb)); }
+function confirm(code) {
+  if (!looping && playing) { const t = position(); let j = segAtTime(Math.max(0, t - 0.3)); if (j < 0) j = curIdx(); const g = cur.segs[j]; if (!g) return;
+    if (code !== undefined) g.c = code; g.ok = true; save(); flash(j); render(); return; }
+  const i = curIdx(); if (i < 0) return; const g = cur.segs[i];
+  if (code !== undefined) g.c = code; g.ok = true; save();
+  if (looping) goto(nextUnchecked(g.eb)); else { cur.beat = g.eb; render(); } }
+function flash(j) { const b = strip.children[j]; if (b) { b.style.outline = '2px solid var(--teal)'; setTimeout(() => b.style.outline = '', 400); } }
 function prev() { const i = curIdx(); const j = i < 0 ? cur.segs.length - 1 : i - 1; if (j >= 0) goto(cur.segs[j].sb); }
 function skip() { const i = curIdx(); if (i >= 0) goto(cur.segs[i].eb); }
 function splitAt(beat, code) { const i = curIdx(); const g = cur.segs[i]; if (beat <= g.sb || beat >= g.eb) return;
@@ -260,7 +276,7 @@ function render() {
       <button class="pill t" onclick="goto(nextUnchecked(0))">להשלים את מה שנשאר</button> <button class="pill" onclick="goto(0)">מההתחלה</button> <button class="pill a" onclick="exportAll()">ייצוא לאימון</button></div>`;
     renderList(); return; }
   const bars = (g.eb - g.sb) / s.bpb, tab = tabAt(s, g.sb, g.eb);
-  const note = !buf ? 'הקובץ של השיר עוד לא נפתח — "פתיחת תיקיית השירים" למעלה' : g.ok ? 'כבר אישרת' : !same(g.c, g.d) ? `תיקנת (האפליקציה שמעה ${nm(g.d, sp)})` :
+  const note = !buf ? `הקובץ של השיר עוד לא נפתח — <button class="pill t" onclick="fOne.click()">בחירת הקובץ של השיר הזה</button> או "פתיחת תיקיית השירים" למעלה` : g.ok ? 'כבר אישרת' : !same(g.c, g.d) ? `תיקנת (האפליקציה שמעה ${nm(g.d, sp)})` :
     tab && !same(tab, g.c) ? `בטאב4יו כאן: ${nm(tab, sp)}` : tab ? 'כמו בטאב4יו' : 'מתנגן בלולאה — מה שומעים?';
   const ops = options(g);
   let beatsHtml = ''; for (let b = g.sb; b < g.eb; b++) beatsHtml += `<span class="bt${pc(b - s.dp) % s.bpb === 0 ? ' db' : ''}"></span>`;
@@ -271,20 +287,24 @@ function render() {
     <div id="name" class="${g.ok ? 'ok' : ''}" onclick="synth('${g.c}')" title="השמעת האקורד">${nm(g.c, sp)}</div>
     <div id="note">${note}</div>
     <div id="beats">${beatsHtml}</div>
-    <button class="big" onclick="confirm()">✓ נכון — הבא <kbd>רווח</kbd></button>
+    <button class="big" onclick="confirm()">${looping ? '✓ נכון — הבא' : '✓ נכון'} <kbd>רווח</kbd></button>
     ${ops.length ? `<div style="width:100%;color:var(--soft);font-size:13px">או שזה:</div><div id="opts">${ops.map(([c, tag], k) => `<button class="opt" onclick="confirm('${c}')"><b>${nm(c, sp)}</b><small>${tag} <kbd>${k + 1}</kbd></small></button>`).join('')}</div>` : ''}
     <div class="row"><button class="pill a" onclick="openPick(-1)">אקורד אחר… <kbd>A</kbd></button><button class="pill a" onclick="toggleSplit()">מתחלף באמצע <kbd>S</kbd></button></div>
     <div id="split" class="${splitOpen ? 'show' : ''}">${g.eb - g.sb > 1 ? '<div style="width:100%;font-size:13px;color:var(--soft)">מאיזו פעימה האקורד מתחלף? (המספר = פעימה בתיבה)</div>' + splitHtml : '<div style="font-size:13px;color:var(--soft)">האקורד הזה באורך פעימה אחת — אין איפה לפצל.</div>'}</div>
-    <div class="row"><button class="pill" onclick="prev()">הקודם <kbd>→</kbd></button><button class="pill" onclick="togglePlay()">${playing ? 'עצירה' : 'ניגון'} <kbd>P</kbd></button><button class="pill" onclick="toggleLoop()">לולאה: ${looping ? 'פועלת' : 'כבויה'} <kbd>L</kbd></button><button class="pill" onclick="skip()">דלג <kbd>←</kbd></button></div>`;
+    <div class="row"><button class="pill" onclick="prev()">הקודם <kbd>→</kbd></button><button class="pill" onclick="togglePlay()">${playing ? 'עצירה' : 'ניגון'} <kbd>P</kbd></button><button class="pill t" onclick="toggleLoop()">${looping ? '🔁 לולאה' : '▶ ברצף'} <kbd>L</kbd></button><button class="pill" onclick="skip()">דלג <kbd>←</kbd></button></div>`;
 }
-function toggleSplit() { splitOpen = !splitOpen; render(); }
-function togglePlay() { if (playing) stop(); else playSeg(); render(); }
-function toggleLoop() { looping = !looping; playSeg(); render(); }
+function toggleSplit() { holdFlow(); splitOpen = !splitOpen; render(); }
+function togglePlay() { if (playing) { pausedAt = looping ? -1 : position(); stop(); }
+  else playSeg(!looping && pausedAt >= 0 ? pausedAt : -1); render(); }
+function toggleLoop() { looping = !looping; try { localStorage.setItem('akordim-pc-mode', looping ? 'loop' : 'flow'); } catch (e) {} playSeg(); render(); }
 function askSplit(b) { openPick(b); }
 
 // ---------- chord picker ----------
 let pk = null;
+function holdFlow() { // flow mode: stop on the chord that was just playing, so it can be fixed
+  if (looping || !playing) return; const j = segAtTime(Math.max(0, position() - 0.3)); stop(); if (j >= 0) cur.beat = cur.segs[j].sb; }
 function openPick(splitBeat) {
+  if (splitBeat < 0) holdFlow();
   const g = curSeg(); if (!g) return; const c = dec(g.c) || {r: 0, q: 'MAJ', b: -1};
   pk = {r: c.r, q: c.q, b: c.b >= 0 && c.b !== c.r ? c.b : -1, none: false, split: splitBeat};
   if (splitBeat >= 0 && buf) { stop(); src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
@@ -300,9 +320,11 @@ function renderPick() {
     <div class="lbl">בס (אם שונה מהשורש)</div><div class="grid b"><button class="g${pk.b < 0 ? ' sel' : ''}" onclick="pk.b=-1;renderPick()">רגיל</button>${sp.map((n, i) => i === pk.r ? '' : `<button class="g${pk.b === i ? ' sel' : ''}" onclick="pk.b=${i};renderPick()">/${n}</button>`).join('')}</div>
     <div class="row" style="margin-top:6px"><button class="pill t" onclick="pickOk()">אישור <kbd>אנטר</kbd></button><button class="pill" onclick="synth('${code}')">השמעה</button><button class="pill r" onclick="pk.none=!pk.none;renderPick()">${pk.none ? 'בכל זאת יש אקורד' : 'אין אקורד כאן'}</button><button class="pill" onclick="closePick()">ביטול <kbd>Esc</kbd></button></div>`;
 }
-function closePick() { pick.classList.remove('show'); pk = null; render(); playSeg(); }
+function closePick() { pick.classList.remove('show'); pk = null; render(); playSeg(); render(); }
 function pickOk() { const code = pk.none ? 'N' : enc({r: pk.r, q: pk.q, b: pk.b}); const sb = pk.split; pick.classList.remove('show'); pk = null;
-  if (sb >= 0) splitAt(sb, code); else confirm(code); }
+  if (sb >= 0) splitAt(sb, code);
+  else if (looping) confirm(code);
+  else { const g = curSeg(); if (!g) return; g.c = code; g.ok = true; save(); cur.beat = g.eb; render(); if (curSeg()) playSeg(); render(); } }
 
 // ---------- export ----------
 function exportAll() {
