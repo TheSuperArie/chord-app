@@ -86,7 +86,7 @@ input[type=file]{display:none}
   <aside id="list">
     <div class="top">
       <input id="q" placeholder="חיפוש שיר…">
-      <label><input type="checkbox" id="onlyAudio" checked> רק שירים שהקובץ שלהם נפתח</label>
+      <label><input type="checkbox" id="onlyAudio" checked> רק שירים שיש להם קובץ (בדרייב או במחשב)</label>
       <label><input type="checkbox" id="onlyTab"> רק שירים עם טאב4יו</label>
       <span id="tot" style="font-size:12px;color:var(--soft)"></span>
     </div>
@@ -147,7 +147,7 @@ function tabAt(s, sb, eb) { // most common tab4u chord over the beats of a segme
 // ---------- files ----------
 function addFiles(list) {
   let n = 0; for (const f of list) { if (!/\.(mp3|m4a|wav|ogg|flac|aac|opus|wma)$/i.test(f.name)) continue; audioFiles.set(norm(f.name), f); n++; }
-  const found = SONGS.filter(audioFor).length;
+  const found = SONGS.filter(s => audioFor(s)).length;
   msg.textContent = `נפתחו ${n} קבצים · ${found} מתוך ${SONGS.length} שירים זוהו`;
   renderList();
   if (cur && !bufKey) openSong(cur.song);
@@ -168,8 +168,8 @@ q.oninput = renderList; onlyAudio.onchange = renderList; onlyTab.onchange = rend
 function renderList() {
   const f = norm(q.value); let html = '', shown = 0, full = 0;
   SONGS.forEach((s, i) => {
-    const has = !!audioFor(s), p = storedProgress(s); if (p >= 0.999) full++;
-    if (onlyAudio.checked && audioFiles.size && !has) return;
+    const has = hasAudio(s), p = storedProgress(s); if (p >= 0.999) full++;
+    if (onlyAudio.checked && !has) return;
     if (onlyTab.checked && !s.tab) return;
     if (f && !norm(s.t).includes(f)) return; shown++;
     html += `<div class="song${cur && cur.song === s ? ' cur' : ''}" onclick="openSong(SONGS[${i}])"><span class="dot${has ? ' on' : ''}"></span>
@@ -180,31 +180,41 @@ function renderList() {
 }
 
 // ---------- audio ----------
-async function ensureBuffer(s) {
-  const f = audioFor(s); if (!f) { buf = null; bufKey = null; return false; }
-  if (bufKey === s.t) return true;
-  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-  msg.textContent = 'טוען את השיר…';
-  buf = await ctx.decodeAudioData(await f.arrayBuffer()); bufKey = s.t; msg.textContent = '';
-  return true;
+// one <audio> element: a file from the computer (blob URL) or the song straight from Google Drive
+const el = new Audio(); el.preload = 'auto';
+el.onended = () => { playing = false; render(); };
+const driveUrl = id => 'https://drive.usercontent.google.com/download?id=' + id + '&export=download';
+const hasAudio = s => !!(audioFor(s) || s.g);
+let blobUrl = null;
+function ensureBuffer(s) {
+  const f = audioFor(s); if (!f && !s.g) { buf = null; bufKey = null; return Promise.resolve(false); }
+  if (bufKey === s.t && buf) return Promise.resolve(true);
+  stop(); buf = null; bufKey = s.t;
+  if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+  el.src = f ? (blobUrl = URL.createObjectURL(f)) : driveUrl(s.g);
+  msg.textContent = f ? 'טוען את השיר…' : 'טוען את השיר מהדרייב…';
+  return new Promise(res => {
+    const done = ok => { el.onloadedmetadata = el.onerror = null; clearTimeout(tm);
+      if (ok && bufKey === s.t) { buf = {duration: el.duration}; msg.textContent = ''; res(true); }
+      else { if (bufKey === s.t) { bufKey = null; msg.textContent = f ? 'הקובץ לא נפתח' : 'השיר מהדרייב לא נטען (אולי חסום בנטפרי) — אפשר לבחור את הקובץ מהמחשב'; } res(false); } };
+    const tm = setTimeout(() => done(false), 25000);
+    el.onloadedmetadata = () => done(true); el.onerror = () => done(false); el.load();
+  });
 }
-function stop() { if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } playing = false; }
+function stop() { try { el.pause(); } catch (e) {} playing = false; }
 function playSeg(from) {
   stop(); pausedAt = -1; if (!buf || !cur) return; const g = curSeg(); if (!g) return;
   const bt = cur.song.bt; loopA = from >= 0 ? from : Math.max(0, bt[g.sb] - 0.25); loopB = looping && g.eb < bt.length ? bt[g.eb] : buf.duration;
-  if (ctx.state === 'suspended') ctx.resume();
-  src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-  if (looping) { src.loop = true; src.loopStart = loopA; src.loopEnd = loopB; }
-  src.onended = () => { playing = false; };
-  src.start(0, loopA); playStart = ctx.currentTime; playing = true;
+  playFrom(loopA);
 }
-function position() { if (!playing) return -1; const el = ctx.currentTime - playStart, len = loopB - loopA;
-  return looping ? loopA + (el % len) : loopA + el; }
+function playFrom(t) { el.currentTime = t; const p = el.play(); playing = true; if (p) p.catch(() => { playing = false; render(); }); }
+function position() { return playing ? el.currentTime : -1; }
 let lastFollow = 0;
 function segAtTime(t) { const bt = cur.song.bt; let b = 0; while (b + 1 < bt.length && bt[b + 1] <= t) b++;
   return cur.segs.findIndex(g => b >= g.sb && b < g.eb); }
 function tick() {
-  const t = position();
+  let t = position();
+  if (looping && playing && t >= loopB) { el.currentTime = loopA; t = loopA; }
   if (!looping && playing && cur && !pk && t >= 0) {
     if (t >= buf.duration - 0.05) { stop(); render(); }
     else { const j = segAtTime(t), i = curIdx(); if (j >= 0 && j !== i) { cur.beat = cur.segs[j].sb; splitOpen = false; render(); } }
@@ -265,7 +275,7 @@ function options(g) {
 const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
 function render() {
-  if (!cur) { card.innerHTML = `<div class="empty">פותחים את תיקיית השירים (אותה תיקייה מהדרייב, מורדת למחשב),<br>ובוחרים שיר מהרשימה.<br><br>כל אקורד מתנגן בלולאה — מאשרים או בוחרים את הנכון.<br>בסוף: "ייצוא לאימון" ושמים את הקובץ בתיקייה בדרייב.</div>`; strip.innerHTML = ''; return; }
+  if (!cur) { card.innerHTML = `<div class="empty">בוחרים שיר מהרשימה — השירים נטענים ישר מהתיקייה בדרייב.<br>(אפשר גם לפתוח קבצים מהמחשב עם הכפתורים למעלה.)<br><br>כל אקורד מתנגן בלולאה — מאשרים או בוחרים את הנכון.<br>בסוף: "ייצוא לאימון" ושמים את הקובץ בתיקייה בדרייב.</div>`; strip.innerHTML = ''; return; }
   const s = cur.song, sp = spelling(s.k), segs = cur.segs, i = curIdx(), g = segs[i];
   const total = segs.reduce((a, x) => a + x.eb - x.sb, 0);
   strip.innerHTML = segs.map((x, j) => `<div class="blk${x.ok ? ' ok' : ''}${!same(x.c, x.d) ? ' fx' : ''}${j === i ? ' cur' : ''}" style="width:${Math.max(26, (x.eb - x.sb) * 9)}px" onclick="goto(${x.sb})" title="${fmt(s.bt[x.sb])}">${x.c === 'N' ? '—' : nm(x.c, sp)}</div>`).join('');
@@ -276,7 +286,7 @@ function render() {
       <button class="pill t" onclick="goto(nextUnchecked(0))">להשלים את מה שנשאר</button> <button class="pill" onclick="goto(0)">מההתחלה</button> <button class="pill a" onclick="exportAll()">ייצוא לאימון</button></div>`;
     renderList(); return; }
   const bars = (g.eb - g.sb) / s.bpb, tab = tabAt(s, g.sb, g.eb);
-  const note = !buf ? `הקובץ של השיר עוד לא נפתח — <button class="pill t" onclick="fOne.click()">בחירת הקובץ של השיר הזה</button> או "פתיחת תיקיית השירים" למעלה` : g.ok ? 'כבר אישרת' : !same(g.c, g.d) ? `תיקנת (האפליקציה שמעה ${nm(g.d, sp)})` :
+  const note = !buf ? `${cur && cur.song.g ? 'השיר מהדרייב לא נטען' : 'אין לשיר הזה קובץ בדרייב'} — <button class="pill t" onclick="fOne.click()">בחירת הקובץ של השיר הזה</button> או "פתיחת תיקיית השירים" למעלה` : g.ok ? 'כבר אישרת' : !same(g.c, g.d) ? `תיקנת (האפליקציה שמעה ${nm(g.d, sp)})` :
     tab && !same(tab, g.c) ? `בטאב4יו כאן: ${nm(tab, sp)}` : tab ? 'כמו בטאב4יו' : 'מתנגן בלולאה — מה שומעים?';
   const ops = options(g);
   let beatsHtml = ''; for (let b = g.sb; b < g.eb; b++) beatsHtml += `<span class="bt${pc(b - s.dp) % s.bpb === 0 ? ' db' : ''}"></span>`;
@@ -307,8 +317,7 @@ function openPick(splitBeat) {
   if (splitBeat < 0) holdFlow();
   const g = curSeg(); if (!g) return; const c = dec(g.c) || {r: 0, q: 'MAJ', b: -1};
   pk = {r: c.r, q: c.q, b: c.b >= 0 && c.b !== c.r ? c.b : -1, none: false, split: splitBeat};
-  if (splitBeat >= 0 && buf) { stop(); src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-    loopA = Math.max(0, cur.song.bt[splitBeat] - 0.1); loopB = buf.duration; src.start(0, loopA); playStart = ctx.currentTime; playing = true; }
+  if (splitBeat >= 0 && buf) { stop(); loopA = Math.max(0, cur.song.bt[splitBeat] - 0.1); loopB = buf.duration; playFrom(loopA); }
   renderPick(); pick.classList.add('show');
 }
 function renderPick() {
