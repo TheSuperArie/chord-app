@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת אקורדים — מחשב</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#2e323b;--ink:#ece6da;--soft:#9a958b;--amber:#FFB23F;--teal:#35D6C0;--rust:#e0664a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0 0 0 12px;color:var(--amber);letter-spacing:.5px}
+.pill{background:none;border:1px solid var(--soft);border-radius:99px;padding:6px 14px;font-size:14px}
+.pill.a{border-color:var(--amber);color:var(--amber)}.pill.t{border-color:var(--teal);color:var(--teal)}.pill.r{border-color:var(--rust);color:var(--rust)}
+.pill:hover{background:#ffffff10}
+.pill kbd,.big kbd,.opt kbd{font-size:11px;opacity:.65;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-inline-start:6px;font-family:inherit}
+.grow{flex:1}
+#msg{font-size:13px;color:var(--soft)}
+main{flex:1;display:flex;min-height:0}
+#list{width:300px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#list .top{padding:10px;display:flex;gap:6px;flex-direction:column;border-bottom:1px solid var(--line)}
+#q{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit}
+#list label{font-size:13px;color:var(--soft)}
+#songs{overflow-y:auto;flex:1}
+.song{padding:8px 12px;border-bottom:1px solid #ffffff08;cursor:pointer;display:flex;gap:8px;align-items:center}
+.song:hover{background:#ffffff08}.song.cur{background:#35d6c01a;border-right:3px solid var(--teal)}
+.song .n{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.song .p{font-size:12px;color:var(--soft);min-width:38px;text-align:left}
+.song .p.full{color:var(--teal)}
+.dot{width:8px;height:8px;border-radius:50%;background:#444;flex:none}.dot.on{background:var(--teal)}
+.song .tb{font-size:10px;color:var(--amber);border:1px solid #ffb23f66;border-radius:4px;padding:0 3px}
+#work{flex:1;display:flex;flex-direction:column;min-width:0}
+#strip{display:flex;gap:2px;overflow-x:auto;padding:10px 12px;background:#0c0d10;border-bottom:1px solid var(--line);min-height:58px;scroll-behavior:smooth}
+.blk{flex:none;height:36px;border-radius:5px;background:var(--panel2);font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;overflow:hidden;white-space:nowrap;direction:ltr}
+.blk.ok{background:#35d6c033;color:#bff3ea}.blk.fx{background:#ffb23f33;color:#ffe0b0}.blk.cur{border-color:var(--ink)}
+#stage{flex:1;overflow-y:auto;display:flex;justify-content:center}
+#card{width:min(640px,100%);padding:18px 16px 30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#meta{width:100%;display:flex;align-items:center;color:var(--soft);font-size:15px}
+#meta span{flex:1}#meta span:last-child{text-align:left}
+#name{font-size:64px;font-weight:700;direction:ltr;cursor:pointer;line-height:1.1}
+#name.ok{color:var(--teal)}
+#note{color:var(--amber);font-size:14px;min-height:18px}
+#beats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr}
+.bt{width:14px;height:14px;border-radius:50%;background:#33363e}.bt.db{background:#4a4e58}.bt.on{background:var(--amber)}
+.big{width:100%;min-height:58px;border:none;border-radius:12px;background:var(--teal);color:#062a25;font-size:20px;font-weight:700}
+.big:hover{filter:brightness(1.08)}
+#opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center}
+.opt:hover{border-color:var(--amber)}
+.opt b{font-size:26px;direction:ltr}.opt small{font-size:11px;color:var(--soft)}
+.row{width:100%;display:flex;gap:8px}.row>*{flex:1}
+#split{width:100%;display:none;flex-wrap:wrap;gap:6px}
+#split.show{display:flex}
+#split .pill{flex:0 0 calc(25% - 5px)}
+.empty{color:var(--soft);text-align:center;margin-top:60px;line-height:1.8}
+#pick{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center}
+#pick.show{display:flex}
+#pbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(620px,95vw)}
+#pbox h3{margin:0 0 10px;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;direction:ltr}
+.grid.q{grid-template-columns:repeat(5,1fr)}.grid.b{grid-template-columns:repeat(7,1fr)}
+.g{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 2px;font-size:15px}
+.g.sel{background:var(--amber);color:#2a1a00;border-color:var(--amber);font-weight:700}
+#pname{font-size:34px;font-weight:700;direction:ltr;text-align:center;margin:4px 0 10px}
+.lbl{font-size:12px;color:var(--soft);margin-bottom:4px}
+#help{font-size:12px;color:var(--soft);padding:6px 16px;border-top:1px solid var(--line);background:var(--panel)}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>בדיקת אקורדים</h1>
+  <button class="pill t" onclick="fDir.click()">פתיחת תיקיית השירים</button>
+  <button class="pill" onclick="fFiles.click()">או בחירת קבצים</button>
+  <span id="msg"></span>
+  <span class="grow"></span>
+  <button class="pill" onclick="fWork.click()">טעינת קובץ עבודה</button>
+  <button class="pill a" onclick="exportAll()">ייצוא לאימון</button>
+  <input type="file" id="fDir" webkitdirectory multiple>
+  <input type="file" id="fFiles" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac">
+  <input type="file" id="fWork" accept=".json,application/json">
+</header>
+<main>
+  <aside id="list">
+    <div class="top">
+      <input id="q" placeholder="חיפוש שיר…">
+      <label><input type="checkbox" id="onlyAudio" checked> רק שירים שהקובץ שלהם נפתח</label>
+      <label><input type="checkbox" id="onlyTab"> רק שירים עם טאב4יו</label>
+      <span id="tot" style="font-size:12px;color:var(--soft)"></span>
+    </div>
+    <div id="songs"></div>
+  </aside>
+  <section id="work">
+    <div id="strip"></div>
+    <div id="stage"><div id="card"></div></div>
+  </section>
+</main>
+<div id="help">רווח / אנטר = נכון והבא · 1–4 = אחת האפשרויות · A = אקורד אחר · S = מתחלף באמצע · → = הקודם · ← = דלג · P = עצירה/ניגון · L = לולאה פועלת/כבויה · C = השמעת האקורד</div>
+<div id="pick"><div id="pbox"></div></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const SONGS = JSON.parse(document.getElementById('data').textContent);
+const QUAL = {MAJ:[[0,4,7],''],MIN:[[0,3,7],'m'],DOM7:[[0,4,7,10],'7'],MAJ7:[[0,4,7,11],'maj7'],MIN7:[[0,3,7,10],'m7'],SUS4:[[0,5,7],'sus4'],SUS2:[[0,2,7],'sus2'],DIM:[[0,3,6],'dim'],AUG:[[0,4,8],'aug'],HDIM:[[0,3,6,10],'m7b5']};
+const QORD = ['MAJ','MIN','DOM7','MAJ7','MIN7','SUS4','SUS2','DIM','AUG','HDIM'];
+const SH = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], FL = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const pc = x => ((x % 12) + 12) % 12;
+const STORE = 'akordim-pc-v1:';
+let audioFiles = new Map(); // normalized name -> File
+let cur = null;             // {song, segs, beat}
+let buf = null, bufKey = null, ctx = null, src = null, playStart = 0, loopA = 0, loopB = 0, looping = true, playing = false;
+let splitOpen = false;
+
+const norm = s => (s || '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+function dec(code) { if (!code || code === 'N') return null; const p = code.split(':'); return {r:+p[0], q:p[1], b:+p[2]}; }
+function enc(c) { if (!c) return 'N'; return c.r + ':' + c.q + ':' + (c.b >= 0 && c.b !== c.r ? c.b : -1); }
+function spelling(key) { const m = /^([A-G][#b]?)(m?)$/.exec(key || ''); if (!m) return SH;
+  let t = SH.indexOf(m[1]); if (t < 0) t = FL.indexOf(m[1]); const minor = !!m[2];
+  return (minor ? [2,7,0,5,10,3] : [5,10,3,8,1]).includes(t) ? FL : SH; }
+function nm(code, sp) { const c = dec(code); if (!c) return 'אין אקורד'; sp = sp || SH;
+  let s = sp[c.r] + QUAL[c.q][1]; if (c.b >= 0 && c.b !== c.r) s += '/' + sp[c.b]; return s; }
+const same = (a, b) => enc(dec(a)) === enc(dec(b));
+
+// ---------- state ----------
+function loadSong(s) {
+  let segs = null;
+  try { const j = localStorage.getItem(STORE + s.t); if (j) segs = JSON.parse(j); } catch (e) {}
+  if (!segs) segs = s.seg.map(([sb, eb, c, d]) => ({sb, eb, c, d, ok: false}));
+  return segs;
+}
+function save() { if (!cur) return; try { localStorage.setItem(STORE + cur.song.t, JSON.stringify(cur.segs)); } catch (e) {} }
+const checked = sg => sg.ok || !same(sg.c, sg.d);
+function progress(segs) { let t = 0, c = 0; for (const g of segs) { const n = g.eb - g.sb; t += n; if (checked(g)) c += n; } return t ? c / t : 0; }
+function storedProgress(s) { try { const j = localStorage.getItem(STORE + s.t); if (j) return progress(JSON.parse(j)); } catch (e) {} return 0; }
+function audioFor(s) { return audioFiles.get(norm(s.f)) || audioFiles.get(norm(s.t)) ||
+  [...audioFiles.entries()].find(([k]) => k.includes(norm(s.t)) || norm(s.t).includes(k) && k.length > 3)?.[1]; }
+function tabAt(s, sb, eb) { // most common tab4u chord over the beats of a segment
+  if (!s.tab) return null; const cnt = {};
+  for (let i = 0; i < s.tab.length; i++) { const a = s.tab[i][0], b = i + 1 < s.tab.length ? s.tab[i + 1][0] : 1e9;
+    const lo = Math.max(a, sb), hi = Math.min(b, eb); if (hi > lo && s.tab[i][1]) cnt[s.tab[i][1]] = (cnt[s.tab[i][1]] || 0) + hi - lo; }
+  let best = null, n = 0; for (const k in cnt) if (cnt[k] > n) { n = cnt[k]; best = k; }
+  return n * 2 >= (eb - sb) ? best : null;
+}
+
+// ---------- files ----------
+function addFiles(list) {
+  let n = 0; for (const f of list) { if (!/\.(mp3|m4a|wav|ogg|flac|aac|opus|wma)$/i.test(f.name)) continue; audioFiles.set(norm(f.name), f); n++; }
+  const found = SONGS.filter(audioFor).length;
+  msg.textContent = `נפתחו ${n} קבצים · ${found} מתוך ${SONGS.length} שירים זוהו`;
+  renderList();
+  if (cur && !bufKey) openSong(cur.song);
+}
+fDir.onchange = e => addFiles(e.target.files);
+fFiles.onchange = e => addFiles(e.target.files);
+fWork.onchange = async e => { const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); let n = 0;
+    for (const s of d.songs || []) { if (!SONGS.find(x => x.t === s.title)) continue;
+      localStorage.setItem(STORE + s.title, JSON.stringify(s.chords.map(c => ({sb: c.sb, eb: c.eb, c: c.c, d: c.d, ok: !!c.ok})))); n++; }
+    msg.textContent = `נטענה עבודה של ${n} שירים`; if (cur) openSong(cur.song); renderList();
+  } catch (err) { msg.textContent = 'הקובץ לא נקרא: ' + err.message; } e.target.value = ''; };
+
+// ---------- list ----------
+q.oninput = renderList; onlyAudio.onchange = renderList; onlyTab.onchange = renderList;
+function renderList() {
+  const f = norm(q.value); let html = '', shown = 0, full = 0;
+  SONGS.forEach((s, i) => {
+    const has = !!audioFor(s), p = storedProgress(s); if (p >= 0.999) full++;
+    if (onlyAudio.checked && audioFiles.size && !has) return;
+    if (onlyTab.checked && !s.tab) return;
+    if (f && !norm(s.t).includes(f)) return; shown++;
+    html += `<div class="song${cur && cur.song === s ? ' cur' : ''}" onclick="openSong(SONGS[${i}])"><span class="dot${has ? ' on' : ''}"></span>
+      <span class="n">${s.t}</span>${s.tab ? '<span class="tb">טאב</span>' : ''}<span class="p${p >= 0.999 ? ' full' : ''}">${p ? Math.round(p * 100) + '%' : ''}</span></div>`;
+  });
+  songs.innerHTML = html || '<div class="empty">אין שירים להצגה</div>';
+  tot.textContent = `${full} שירים נבדקו עד הסוף`;
+}
+
+// ---------- audio ----------
+async function ensureBuffer(s) {
+  const f = audioFor(s); if (!f) { buf = null; bufKey = null; return false; }
+  if (bufKey === s.t) return true;
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  msg.textContent = 'טוען את השיר…';
+  buf = await ctx.decodeAudioData(await f.arrayBuffer()); bufKey = s.t; msg.textContent = '';
+  return true;
+}
+function stop() { if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } playing = false; }
+function playSeg() {
+  stop(); if (!buf || !cur) return; const g = curSeg(); if (!g) return;
+  const bt = cur.song.bt; loopA = Math.max(0, bt[g.sb] - 0.25); loopB = g.eb < bt.length ? bt[g.eb] : buf.duration;
+  if (ctx.state === 'suspended') ctx.resume();
+  src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+  if (looping) { src.loop = true; src.loopStart = loopA; src.loopEnd = loopB; }
+  src.onended = () => { playing = false; };
+  src.start(0, loopA); playStart = ctx.currentTime; playing = true;
+}
+function position() { if (!playing) return -1; const el = ctx.currentTime - playStart, len = loopB - loopA;
+  return looping ? loopA + (el % len) : loopA + el; }
+function tick() {
+  const t = position(); const dots = document.querySelectorAll('.bt'); const g = curSeg();
+  if (g) dots.forEach((d, i) => { const b = g.sb + i, bt = cur.song.bt;
+    d.classList.toggle('on', t >= bt[b] && t < (b + 1 < bt.length ? bt[b + 1] : 1e9)); });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function synth(code) {
+  const c = dec(code); if (!c) return; ctx = ctx || new AudioContext(); const t0 = ctx.currentTime;
+  const notes = QUAL[c.q][0].map(i => 60 + pc(c.r + i - 0) ); notes.push(48 + ((c.b >= 0 ? c.b : c.r)));
+  for (const m of notes) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle';
+    o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+    o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + 1.5); }
+}
+
+// ---------- review ----------
+function curIdx() { const s = cur.segs; let i = s.findIndex(g => cur.beat >= g.sb && cur.beat < g.eb); return i; }
+function curSeg() { return cur ? cur.segs[curIdx()] : null; }
+async function openSong(s) {
+  stop(); splitOpen = false;
+  cur = {song: s, segs: loadSong(s), beat: 0}; const sp = spelling(s.k);
+  const first = cur.segs.find(g => !checked(g)); cur.beat = first ? first.sb : cur.segs.length ? cur.segs[cur.segs.length - 1].eb : 0;
+  renderList(); render();
+  if (await ensureBuffer(s)) playSeg(); render();
+}
+function goto(beat) { cur.beat = beat; splitOpen = false; render(); playSeg(); }
+function nextUnchecked(from) { const g = cur.segs.find(x => x.sb >= from && !checked(x)); return g ? g.sb : (cur.segs.at(-1)?.eb ?? 0); }
+function confirm(code) { const i = curIdx(); if (i < 0) return; const g = cur.segs[i];
+  if (code !== undefined) g.c = code; g.ok = true; save(); goto(nextUnchecked(g.eb)); }
+function prev() { const i = curIdx(); const j = i < 0 ? cur.segs.length - 1 : i - 1; if (j >= 0) goto(cur.segs[j].sb); }
+function skip() { const i = curIdx(); if (i >= 0) goto(cur.segs[i].eb); }
+function splitAt(beat, code) { const i = curIdx(); const g = cur.segs[i]; if (beat <= g.sb || beat >= g.eb) return;
+  const tail = {sb: beat, eb: g.eb, c: code, d: g.d, ok: true}; g.eb = beat; cur.segs.splice(i + 1, 0, tail); save(); splitOpen = false; render(); playSeg(); }
+
+function options(g) {
+  const s = cur.song, out = [], add = (c, tag) => { if (c && c !== 'N' && !same(c, g.c) && !out.some(o => same(o[0], c))) out.push([c, tag]); };
+  add(tabAt(s, g.sb, g.eb), 'טאב4יו');
+  if (!same(g.c, g.d)) add(g.d, 'זוהה');
+  const c = dec(g.c);
+  if (c) { const tri = ['MAJ','DOM7','MAJ7','AUG','SUS4','SUS2'].includes(c.q) ? 'MAJ' : 'MIN';
+    if (c.b >= 0 && c.b !== c.r) add(enc({r: c.r, q: c.q, b: -1}), 'בלי בס');
+    add(enc({r: c.r, q: tri === 'MAJ' ? 'MIN' : 'MAJ', b: -1}), tri === 'MAJ' ? 'מינור' : "מז'ור");
+    if (c.q === 'MAJ') add(enc({r: c.r, q: 'DOM7', b: -1}), 'ספטים');
+    else if (c.q === 'MIN') add(enc({r: c.r, q: 'MIN7', b: -1}), 'מינור 7');
+    else add(enc({r: c.r, q: tri, b: -1}), 'פשוט');
+    add(tri === 'MAJ' ? enc({r: pc(c.r + 9), q: 'MIN', b: -1}) : enc({r: pc(c.r + 3), q: 'MAJ', b: -1}), 'מקביל');
+  }
+  return out.slice(0, 4);
+}
+const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+
+function render() {
+  if (!cur) { card.innerHTML = `<div class="empty">פותחים את תיקיית השירים (אותה תיקייה מהדרייב, מורדת למחשב),<br>ובוחרים שיר מהרשימה.<br><br>כל אקורד מתנגן בלולאה — מאשרים או בוחרים את הנכון.<br>בסוף: "ייצוא לאימון" ושמים את הקובץ בתיקייה בדרייב.</div>`; strip.innerHTML = ''; return; }
+  const s = cur.song, sp = spelling(s.k), segs = cur.segs, i = curIdx(), g = segs[i];
+  const total = segs.reduce((a, x) => a + x.eb - x.sb, 0);
+  strip.innerHTML = segs.map((x, j) => `<div class="blk${x.ok ? ' ok' : ''}${!same(x.c, x.d) ? ' fx' : ''}${j === i ? ' cur' : ''}" style="width:${Math.max(26, (x.eb - x.sb) * 9)}px" onclick="goto(${x.sb})" title="${fmt(s.bt[x.sb])}">${x.c === 'N' ? '—' : nm(x.c, sp)}</div>`).join('');
+  const cb = strip.querySelector('.cur'); if (cb) cb.scrollIntoView({block: 'nearest', inline: 'center'});
+  const pct = Math.round(progress(segs) * 100);
+  if (!g) { stop();
+    card.innerHTML = `<div class="empty"><h2 style="color:var(--ink)">הגעת לסוף השיר</h2>${pct >= 100 ? 'כל האקורדים נבדקו — השיר מוכן לאימון.' : `נבדק ${pct}%. אפשר לחזור להתחלה ולהשלים את מה שדילגת.`}<br><br>
+      <button class="pill t" onclick="goto(nextUnchecked(0))">להשלים את מה שנשאר</button> <button class="pill" onclick="goto(0)">מההתחלה</button> <button class="pill a" onclick="exportAll()">ייצוא לאימון</button></div>`;
+    renderList(); return; }
+  const bars = (g.eb - g.sb) / s.bpb, tab = tabAt(s, g.sb, g.eb);
+  const note = !buf ? 'הקובץ של השיר עוד לא נפתח — "פתיחת תיקיית השירים" למעלה' : g.ok ? 'כבר אישרת' : !same(g.c, g.d) ? `תיקנת (האפליקציה שמעה ${nm(g.d, sp)})` :
+    tab && !same(tab, g.c) ? `בטאב4יו כאן: ${nm(tab, sp)}` : tab ? 'כמו בטאב4יו' : 'מתנגן בלולאה — מה שומעים?';
+  const ops = options(g);
+  let beatsHtml = ''; for (let b = g.sb; b < g.eb; b++) beatsHtml += `<span class="bt${pc(b - s.dp) % s.bpb === 0 ? ' db' : ''}"></span>`;
+  let splitHtml = ''; for (let b = g.sb + 1; b < g.eb; b++) splitHtml += `<button class="pill r" onclick="askSplit(${b})">${fmt(s.bt[b])} (${(((b - s.dp) % s.bpb) + s.bpb) % s.bpb + 1})</button>`;
+  card.innerHTML = `
+    <div id="meta"><span>${segs[i - 1] ? '→ ' + nm(segs[i - 1].c, sp) : ''}</span><span style="text-align:center">${s.t} · ${s.k} · ${fmt(s.bt[g.sb])} · ${bars >= 1 ? (+bars.toFixed(1)) + ' תיבות' : (g.eb - g.sb) + ' פעימות'}</span><span>${segs[i + 1] ? nm(segs[i + 1].c, sp) + ' ←' : ''}</span></div>
+    <div style="color:var(--soft);font-size:13px">נבדק ${pct}% · אקורד ${i + 1} מתוך ${segs.length}</div>
+    <div id="name" class="${g.ok ? 'ok' : ''}" onclick="synth('${g.c}')" title="השמעת האקורד">${nm(g.c, sp)}</div>
+    <div id="note">${note}</div>
+    <div id="beats">${beatsHtml}</div>
+    <button class="big" onclick="confirm()">✓ נכון — הבא <kbd>רווח</kbd></button>
+    ${ops.length ? `<div style="width:100%;color:var(--soft);font-size:13px">או שזה:</div><div id="opts">${ops.map(([c, tag], k) => `<button class="opt" onclick="confirm('${c}')"><b>${nm(c, sp)}</b><small>${tag} <kbd>${k + 1}</kbd></small></button>`).join('')}</div>` : ''}
+    <div class="row"><button class="pill a" onclick="openPick(-1)">אקורד אחר… <kbd>A</kbd></button><button class="pill a" onclick="toggleSplit()">מתחלף באמצע <kbd>S</kbd></button></div>
+    <div id="split" class="${splitOpen ? 'show' : ''}">${g.eb - g.sb > 1 ? '<div style="width:100%;font-size:13px;color:var(--soft)">מאיזו פעימה האקורד מתחלף? (המספר = פעימה בתיבה)</div>' + splitHtml : '<div style="font-size:13px;color:var(--soft)">האקורד הזה באורך פעימה אחת — אין איפה לפצל.</div>'}</div>
+    <div class="row"><button class="pill" onclick="prev()">הקודם <kbd>→</kbd></button><button class="pill" onclick="togglePlay()">${playing ? 'עצירה' : 'ניגון'} <kbd>P</kbd></button><button class="pill" onclick="toggleLoop()">לולאה: ${looping ? 'פועלת' : 'כבויה'} <kbd>L</kbd></button><button class="pill" onclick="skip()">דלג <kbd>←</kbd></button></div>`;
+}
+function toggleSplit() { splitOpen = !splitOpen; render(); }
+function togglePlay() { if (playing) stop(); else playSeg(); render(); }
+function toggleLoop() { looping = !looping; playSeg(); render(); }
+function askSplit(b) { openPick(b); }
+
+// ---------- chord picker ----------
+let pk = null;
+function openPick(splitBeat) {
+  const g = curSeg(); if (!g) return; const c = dec(g.c) || {r: 0, q: 'MAJ', b: -1};
+  pk = {r: c.r, q: c.q, b: c.b >= 0 && c.b !== c.r ? c.b : -1, none: false, split: splitBeat};
+  if (splitBeat >= 0 && buf) { stop(); src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+    loopA = Math.max(0, cur.song.bt[splitBeat] - 0.1); loopB = buf.duration; src.start(0, loopA); playStart = ctx.currentTime; playing = true; }
+  renderPick(); pick.classList.add('show');
+}
+function renderPick() {
+  const sp = spelling(cur.song.k), code = pk.none ? 'N' : enc({r: pk.r, q: pk.q, b: pk.b});
+  pbox.innerHTML = `<h3>${pk.split >= 0 ? 'מהפעימה הזאת והלאה:' : 'מה האקורד?'}</h3>
+    <div id="pname">${nm(code, sp)}</div>
+    <div class="lbl">שורש</div><div class="grid">${sp.map((n, i) => `<button class="g${!pk.none && pk.r === i ? ' sel' : ''}" onclick="pk.r=${i};pk.none=false;if(pk.b===${i})pk.b=-1;renderPick();synth('${enc({r: i, q: pk.q, b: -1})}')">${n}</button>`).join('')}</div>
+    <div class="lbl">סוג</div><div class="grid q">${QORD.map(k => `<button class="g${!pk.none && pk.q === k ? ' sel' : ''}" onclick="pk.q='${k}';pk.none=false;renderPick();synth('${enc({r: pk.r, q: k, b: pk.b})}')">${pk.none ? '' : sp[pk.r]}${QUAL[k][1] || ''}${k === 'MAJ' ? ' (מז\'ור)' : ''}</button>`).join('')}</div>
+    <div class="lbl">בס (אם שונה מהשורש)</div><div class="grid b"><button class="g${pk.b < 0 ? ' sel' : ''}" onclick="pk.b=-1;renderPick()">רגיל</button>${sp.map((n, i) => i === pk.r ? '' : `<button class="g${pk.b === i ? ' sel' : ''}" onclick="pk.b=${i};renderPick()">/${n}</button>`).join('')}</div>
+    <div class="row" style="margin-top:6px"><button class="pill t" onclick="pickOk()">אישור <kbd>אנטר</kbd></button><button class="pill" onclick="synth('${code}')">השמעה</button><button class="pill r" onclick="pk.none=!pk.none;renderPick()">${pk.none ? 'בכל זאת יש אקורד' : 'אין אקורד כאן'}</button><button class="pill" onclick="closePick()">ביטול <kbd>Esc</kbd></button></div>`;
+}
+function closePick() { pick.classList.remove('show'); pk = null; render(); playSeg(); }
+function pickOk() { const code = pk.none ? 'N' : enc({r: pk.r, q: pk.q, b: pk.b}); const sb = pk.split; pick.classList.remove('show'); pk = null;
+  if (sb >= 0) splitAt(sb, code); else confirm(code); }
+
+// ---------- export ----------
+function exportAll() {
+  save(); const out = [];
+  for (const s of SONGS) { let segs; try { segs = JSON.parse(localStorage.getItem(STORE + s.t) || 'null'); } catch (e) {} if (!segs) continue;
+    const p = progress(segs); if (!p) continue; const bt = s.bt;
+    out.push({title: s.t, file: s.f, duration: s.dur, key: s.k, bpm: s.bpm, bpb: s.bpb, downbeatPhase: s.dp, eng: s.eng,
+      edited: segs.filter(g => !same(g.c, g.d)).length, reviewed: Math.round(p * 1000) / 1000, beats: bt,
+      chords: segs.map(g => ({start: bt[g.sb], end: g.eb < bt.length ? bt[g.eb] : s.dur, sb: g.sb, eb: g.eb, chord: g.c === 'N' ? '—' : nm(g.c), c: g.c, detected: g.d === 'N' ? '—' : nm(g.d), d: g.d, fixed: !same(g.c, g.d), ok: g.ok}))});
+  }
+  if (!out.length) { msg.textContent = 'עוד לא נבדק אף שיר'; return; }
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const name = `akordim-mahshev-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+  const doc = {app: 'akordim', format: 2, engine: 10, source: 'pc', exported: d.toISOString().slice(0, 16).replace('T', ' '), songs: out};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(doc)], {type: 'application/json'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  msg.textContent = `נשמר ${name} (${out.length} שירים) — לשים אותו בתיקייה בדרייב`;
+}
+
+// ---------- keys ----------
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (pk) { if (e.key === 'Escape') closePick(); else if (e.key === 'Enter') { e.preventDefault(); pickOk(); } return; }
+  if (!cur || !curSeg()) return; const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'enter') { e.preventDefault(); confirm(); }
+  else if ('1234'.includes(k) && k.length === 1) { const o = options(curSeg())[+k - 1]; if (o) confirm(o[0]); }
+  else if (k === 'a' || k === 'ש') openPick(-1);
+  else if (k === 's' || k === 'ד') toggleSplit();
+  else if (k === 'arrowright') prev();
+  else if (k === 'arrowleft') skip();
+  else if (k === 'p' || k === 'פ') togglePlay();
+  else if (k === 'l' || k === 'ך') toggleLoop();
+  else if (k === 'c' || k === 'ב') synth(curSeg().c);
+});
+renderList(); render();
+</script>
+</body>
+</html>
