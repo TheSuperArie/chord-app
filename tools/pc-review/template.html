@@ -183,23 +183,36 @@ function renderList() {
 // one <audio> element: a file from the computer (blob URL) or the song straight from Google Drive
 const el = new Audio(); el.preload = 'auto';
 el.onended = () => { playing = false; render(); };
-const driveUrl = id => 'https://drive.usercontent.google.com/download?id=' + id + '&export=download';
 const hasAudio = s => !!(audioFor(s) || s.g);
 let blobUrl = null;
-function ensureBuffer(s) {
-  const f = audioFor(s); if (!f && !s.g) { buf = null; bufKey = null; return Promise.resolve(false); }
-  if (bufKey === s.t && buf) return Promise.resolve(true);
+const DRIVE_URLS = [id => 'https://drive.usercontent.google.com/download?id=' + id + '&export=download',
+  id => 'https://drive.google.com/uc?export=download&id=' + id,
+  id => 'https://docs.google.com/uc?export=open&id=' + id];
+let lastErr = '';
+function tryLoad(url, key, secs) {
+  return new Promise(res => {
+    const done = (ok, why) => { el.onloadedmetadata = el.onerror = null; clearTimeout(tm); res(ok ? true : (lastErr = why, false)); };
+    const tm = setTimeout(() => done(false, 'לא ענה תוך ' + secs + ' שניות'), secs * 1000);
+    el.onloadedmetadata = () => done(true); el.onerror = () => done(false, 'שגיאה ' + (el.error ? el.error.code : '?'));
+    el.src = url; el.load();
+  });
+}
+async function ensureBuffer(s) {
+  const f = audioFor(s); if (!f && !s.g) { buf = null; bufKey = null; return false; }
+  if (bufKey === s.t && buf) return true;
   stop(); buf = null; bufKey = s.t;
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-  el.src = f ? (blobUrl = URL.createObjectURL(f)) : driveUrl(s.g);
-  msg.textContent = f ? 'טוען את השיר…' : 'טוען את השיר מהדרייב…';
-  return new Promise(res => {
-    const done = ok => { el.onloadedmetadata = el.onerror = null; clearTimeout(tm);
-      if (ok && bufKey === s.t) { buf = {duration: el.duration}; msg.textContent = ''; res(true); }
-      else { if (bufKey === s.t) { bufKey = null; msg.textContent = f ? 'הקובץ לא נפתח' : 'השיר מהדרייב לא נטען (אולי חסום בנטפרי) — אפשר לבחור את הקובץ מהמחשב'; } res(false); } };
-    const tm = setTimeout(() => done(false), 25000);
-    el.onloadedmetadata = () => done(true); el.onerror = () => done(false); el.load();
-  });
+  let ok = false;
+  if (f) { msg.textContent = 'טוען את השיר…'; ok = await tryLoad(blobUrl = URL.createObjectURL(f), s.t, 20); }
+  else for (let k = 0; k < DRIVE_URLS.length && !ok && bufKey === s.t; k++) {
+    msg.textContent = `טוען את השיר מהדרייב… (דרך ${k + 1} מתוך ${DRIVE_URLS.length})`;
+    ok = await tryLoad(DRIVE_URLS[k](s.g), s.t, 40); if (!ok) console.log('drive try', k + 1, lastErr);
+  }
+  if (bufKey !== s.t) return false;
+  if (ok) { buf = {duration: el.duration}; msg.textContent = ''; return true; }
+  bufKey = null;
+  msg.innerHTML = f ? 'הקובץ לא נפתח' : `השיר מהדרייב לא נטען (${lastErr}) · <a style="color:var(--teal)" target="_blank" href="${DRIVE_URLS[0](s.g)}">בדיקה בלשונית חדשה</a>`;
+  return false;
 }
 function stop() { try { el.pause(); } catch (e) {} playing = false; }
 function playSeg(from) {
